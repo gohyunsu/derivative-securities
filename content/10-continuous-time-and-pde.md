@@ -21,6 +21,15 @@ $$
 
 확률미적분의 $(dW_t)^2=dt$는 **제곱 증가분의 합이 시간 길이로 수렴**한다는 이차변동 규칙을 요약한다. $dt\,dW_t$와 $(dt)^2$ 항은 그 극한에서 사라진다.
 
+이를 같은 길이의 $n$개 구간으로 확인하자. $A_n=\sum_{i=1}^n(\Delta W_i)^2$라 두면 정규변수의 제곱에 대해 $E[(\Delta W_i)^2]=\Delta t$, $\operatorname{Var}((\Delta W_i)^2)=2(\Delta t)^2$다. 독립성을 이용하면
+
+$$
+E[A_n]=T,\qquad
+\operatorname{Var}(A_n)=2n(T/n)^2=\frac{2T^2}{n}\longrightarrow0.
+$$
+
+따라서 잘게 나눈 충격의 제곱합은 $T$로 수렴한다. 각 충격의 평균은 0이어도 **누적된 제곱변동은 남기 때문에**, 가격함수의 곡률이 옵션가치에 영향을 준다.
+
 ## 슬라이드 04 · 경로 그림과 불확실성의 폭
 
 Brownian motion의 한 경로는 위아래로 불규칙하게 움직인다. 각 고정된 시각 $t$에서 $W_t-W_0$의 표준편차는 $\sqrt t$이므로 정규분포의 대략 95% 범위는 $W_0\pm1.96\sqrt t$다. 그래프의 경계는 **각 시각의 분포를 나타내는 범위**이며, 한 경로가 모든 시각에 계속 그 안에 머문다는 95% 보장은 아니다. 시간을 촘촘히 나눌수록 개별 변화는 작아져도 경로의 거친 움직임은 남는다.
@@ -44,7 +53,25 @@ $$
 dS_t=\mu S_t\,dt+\sigma S_t\,dW_t
 $$
 
-라고 두는 것이 기하브라운운동(GBM)이다. $dS_t/S_t$의 순간 평균은 $\mu dt$, 순간 분산은 $\sigma^2dt$다. 옵션가격처럼 $G(S_t,t)$인 함수를 바꿀 때는 Taylor 전개에서 일차항 뒤에 $\tfrac12G_{SS}(dS)^2$도 남긴다. $dS=\mu Sdt+\sigma S dW$를 제곱하면 $dt$ 차수에서 $(dS)^2=\sigma^2S^2dt$다. 따라서
+라고 두는 것이 기하브라운운동(GBM)이다. $dS_t/S_t$의 순간 평균은 $\mu dt$, 순간 분산은 $\sigma^2dt$다. 충분히 매끄러운 가격함수 $G(S,t)$를 두 변수에 대해 Taylor 전개하면
+
+$$
+\Delta G\approx G_t\Delta t+G_S\Delta S
++\tfrac12G_{SS}(\Delta S)^2
++G_{tS}\Delta t\Delta S+\tfrac12G_{tt}(\Delta t)^2.
+$$
+
+확률 충격에 따른 $\Delta S$의 크기는 $\sqrt{\Delta t}$ 정도이므로 $(\Delta S)^2$는 $\Delta t$와 같은 차수다. 반면 교차항과 시간 제곱항은 각각 $(\Delta t)^{3/2}$, $(\Delta t)^2$ 차수여서 극한에서 사라진다. 구체적으로
+
+$$
+\begin{aligned}
+(dS)^2&=\mu^2S^2(dt)^2+2\mu\sigma S^2dt\,dW
++\sigma^2S^2(dW)^2\\
+&=\sigma^2S^2dt.
+\end{aligned}
+$$
+
+이를 전개식에 넣고 $dt$항과 $dW$항을 모으면 Itô 공식을 얻는다.
 
 $$
 dG=\left(G_t+\mu S_tG_S+\tfrac12\sigma^2S_t^2G_{SS}\right)dt
@@ -61,14 +88,30 @@ $$
 d\ln S_t=(\mu-\tfrac12\sigma^2)dt+\sigma dW_t.
 $$
 
-따라서 $\ln(S_T/S_0)\sim N((\mu-\sigma^2/2)T,\sigma^2T)$이고
+상수 $\mu,\sigma$ 아래에서 양변을 0부터 $T$까지 적분하면
+
+$$
+\ln(S_T/S_0)=(\mu-\tfrac12\sigma^2)T+\sigma(W_T-W_0).
+$$
+
+따라서 로그수익률은 $N((\mu-\sigma^2/2)T,\sigma^2T)$를 따른다. 정규변수 $X\sim N(m,v^2)$에 대해 $E[e^{aX}]=e^{am+a^2v^2/2}$이므로
+
+$$
+\begin{aligned}
+E[S_T]&=S_0e^{(\mu-\sigma^2/2)T+\sigma^2T/2},\\
+E[S_T^2]&=S_0^2e^{2(\mu-\sigma^2/2)T+2\sigma^2T}
+=S_0^2e^{2\mu T+\sigma^2T}.
+\end{aligned}
+$$
+
+분산은 $E[S_T^2]-E[S_T]^2$이므로
 
 $$
 E[S_T]=S_0e^{\mu T},\qquad
 \operatorname{Var}(S_T)=S_0^2e^{2\mu T}(e^{\sigma^2T}-1).
 $$
 
-$\mu-\sigma^2/2$는 **로그수익률의 평균**, $\mu$는 **주가 수준의 기대성장률**이다. 둘의 차이는 지수함수의 볼록성과 확률적 변동에서 생긴다.
+$\mu-\sigma^2/2$는 **단위시간당 평균 로그수익률**, $\mu$는 **주가 수준의 기대성장률**이다. 둘의 차이는 지수함수의 볼록성과 확률적 변동에서 생긴다.
 
 ## 슬라이드 08 · 로그정규분포 수치 검산
 
@@ -87,13 +130,17 @@ dC=(C_t+\mu S C_S+\tfrac12\sigma^2S^2C_{SS})dt
 +\sigma S C_S\,dW_t.
 $$
 
-시점 $t$에 **옵션 1개 매수와 주식 $-C_S$주**를 잡으면 그 순간의 가치는 $\Pi=C-C_SS$다. 짧은 $dt$ 동안 수량을 고정한 손익은 $dC-C_SdS$다. 이후 주식 수량을 바꿀 때 드는 비용은 현금계정에서 조달한다. $dW_t$항이 소거되어
+옵션을 복제할 포트폴리오를 **주식 $\delta_t$주와 현금계정 잔액 $B_t$**로 구성하자. 총가치는 $V_t=\delta_tS_t+B_t$이며 $B_t<0$이면 차입이다. 배당·거래비용 없이 같은 금리 $r$로 예금과 차입을 할 수 있다고 가정한다.
 
 $$
-d\Pi=(C_t+\tfrac12\sigma^2S^2C_{SS})dt.
+dV_t=\delta_t\,dS_t+rB_t\,dt.
 $$
 
-## 슬라이드 11 · 위험 제거와 같은 Sharpe ratio
+이 식은 **자기금융 조건**이다. 주식을 더 살 때는 현금계정을 줄이고, 팔 때는 그 대금을 계정에 넣어 외부 자금 없이 재조정한다. 즉 총가치의 변화는 보유 자산의 가격변화와 이자에서만 나온다. $d(\delta S)$를 계산할 때 나타나는 수량 변경 비용은 현금계정의 반대 변화와 함께 처리된다.
+
+옵션과 포트폴리오의 $dW_t$ 계수를 맞추면 $\delta_t\sigma S=\sigma SC_S$이므로 $\delta_t=C_S$다. 오늘 가치도 같게 하려면 $B_t=C-SC_S$를 둔다. **델타는 필요한 주식 수량, 나머지 가치는 예금 또는 차입금**이다. 이 두 항의 평균 변화도 일치해야 하는 조건이 가격방정식으로 이어진다. [MIT의 확률미적분·복제가격 강의](https://www.ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/0d1260b891a96241316d883d4f5bfaec_MIT15_450F10_lec02.pdf).
+
+## 슬라이드 11 · 공통 충격에 대한 위험보상
 
 주식과 옵션은 같은 $dW_t$ 하나에 노출된다. 옵션의 순간 기대 가격변화를 $a_Cdt$, 충격에 대한 가격변화를 $b_CdW_t$라고 쓰면 Itô 공식에서
 
@@ -111,9 +158,28 @@ $$
 
 왼쪽 분자를 풀고 $b_C=\sigma SC_S$를 넣으면 $\mu SC_S$가 양쪽에서 소거된다. 따라서 옵션의 실제 기대수익률을 추정하지 않아도 다음 슬라이드의 가격방정식을 얻는다.
 
+여기서 $b_C$는 부호를 지닌 충격 민감도다. 콜처럼 주식과 같은 방향으로 움직이는 자산에서는 통상적인 Sharpe ratio 비교와 연결되고, 풋처럼 반대로 움직이면 부호도 반대가 된다. 식이 맞추는 것은 **같은 방향의 위험 1단위에 대한 보상**이다.
+
 ## 슬라이드 12 · Black–Scholes 기본 PDE
 
-$d\Pi=r\Pi\,dt=r(C-SC_S)dt$를 앞의 무위험 손익과 같게 놓으면
+앞에서 정한 $\delta=C_S$, $B=C-SC_S$를 자기금융 식에 대입하면
+
+$$
+dV=[\mu SC_S+r(C-SC_S)]dt+\sigma SC_SdW.
+$$
+
+옵션의 Itô 전개와 충격항은 이미 같으므로 $dt$ 계수도 같게 놓는다.
+
+$$
+\begin{aligned}
+C_t+\mu SC_S+\tfrac12\sigma^2S^2C_{SS}
+&=\mu SC_S+r(C-SC_S),\\
+C_t+\tfrac12\sigma^2S^2C_{SS}
+&=rC-rSC_S.
+\end{aligned}
+$$
+
+양쪽의 $\mu SC_S$를 소거하고 모든 항을 왼쪽으로 옮기면
 
 $$
 \boxed{C_t+\tfrac12\sigma^2S^2C_{SS}+rSC_S-rC=0.}
@@ -124,6 +190,18 @@ $\mu SC_S$가 헤지에서 소거되어 식에 남지 않는다. $C_S$는 주가
 ## 슬라이드 13 · 위험중립가격과 PDE의 연결
 
 배당이 없는 주식의 위험중립 과정은 $dS_t=rS_tdt+\sigma S_tdW_t^Q$다. 그 과정에서 만기 지급액 $H(S_T)$의 가격을 $C(S,t)=e^{-r(T-t)}E_t^Q[H(S_T)]$로 쓰면 앞 PDE와 만기조건을 만족한다. 여기서 $Q$는 **현실의 평균 주가상승률이 $r$이라는 주장**이 아니라, 주식·채권으로 복제할 때 쓰는 상태가격을 확률 형태로 정규화한 측도다. 09장의 이항 위험중립확률과 경제학적 역할이 같다. [MIT의 무차익 가격 강의](https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/options/).
+
+왜 할인기댓값이 나오는지는 할인된 가격 $e^{-rt}C(S_t,t)$를 미분해 확인할 수 있다. $Q$ 아래에서 Itô 공식을 적용하면
+
+$$
+\begin{aligned}
+d(e^{-rt}C)&=e^{-rt}[C_t+rSC_S
++\tfrac12\sigma^2S^2C_{SS}-rC]dt\\
+&\quad+e^{-rt}\sigma SC_SdW_t^Q.
+\end{aligned}
+$$
+
+대괄호는 PDE에 의해 0이다. 남은 적분의 계수는 그 시점까지의 정보로 정하며, $E^Q[\int_t^T(e^{-ru}\sigma S_uC_S)^2du]<\infty$이면 확률적 적분의 조건부 기대값은 0이다. 유한 만기의 GBM에서 콜·풋 델타는 유계이고 주가의 이차 모멘트가 유한하므로 이 조건을 만족한다. 따라서 $e^{-rt}C=E_t^Q[e^{-rT}H(S_T)]$가 된다. **할인된 복제 포트폴리오의 위험중립 기대가치가 유지된다**는 관계가 만기 지급액의 할인기댓값으로 이어진다.
 
 ## 슬라이드 14 · 선도가치로 PDE를 검산하기
 

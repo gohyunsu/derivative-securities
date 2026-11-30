@@ -41,7 +41,14 @@ $\alpha=-c_S$로 놓으면 일차 주가항이 사라진다. 그 뒤에도 $\fra
 
 ## 슬라이드 08 · 감마는 델타의 변화율
 
-감마는 $\Gamma=\partial\Delta/\partial S=V_{SS}$다. 무배당 유럽형 콜과 풋 모두
+감마는 $\Gamma=\partial\Delta/\partial S=V_{SS}$다. 무배당 유럽형 콜의 델타 $\Phi(d_1)$을 주가로 한 번 더 미분한다. $\Phi'(x)=\phi(x)$이고 $d_1$에서 주가가 들어가는 항은 $\ln S/(\sigma\sqrt\tau)$이므로
+
+$$
+\frac{\partial d_1}{\partial S}=\frac1{S\sigma\sqrt\tau},\qquad
+\Gamma_c=\phi(d_1)\frac{\partial d_1}{\partial S}.
+$$
+
+풋 델타는 콜 델타에서 상수 1을 뺀 값이므로 두 감마가 같다. 따라서
 
 $$
 \Gamma_c=\Gamma_p=\frac{\phi(d_1)}{S\sigma\sqrt\tau}>0,
@@ -51,7 +58,7 @@ $$
 
 ## 슬라이드 09 · 감마가 커지는 위치
 
-감마의 분자 $\phi(d_1)$은 $d_1=0$에서 가장 크지만, 감마에는 $1/S$도 곱해진다. 따라서 주가 $S$에 따른 감마의 봉우리는 그보다 낮은 주가에서 나타난다. $\Gamma=\phi(d_1)/(S\sigma\sqrt\tau)$를 미분하면
+감마의 분자 $\phi(d_1)$은 $d_1=0$에서 가장 크지만, 감마에는 $1/S$도 곱해진다. 따라서 주가 $S$에 따른 감마의 봉우리는 그보다 낮은 주가에서 나타난다. 다른 입력을 고정하고 $\ln\Gamma=-d_1^2/2-\ln S-\ln(\sigma\sqrt\tau)-\tfrac12\ln(2\pi)$를 $\ln S$로 미분하면
 
 $$
 \frac{\partial\ln\Gamma}{\partial\ln S}
@@ -59,6 +66,8 @@ $$
 \quad\Longrightarrow\quad
 S=K e^{-(r+3\sigma^2/2)\tau}.
 $$
+
+두 번째 미분은 $-1/(\sigma^2\tau)<0$이므로 이 점이 최대점이다. 계산에서 $\partial d_1/\partial\ln S=1/(\sigma\sqrt\tau)$를 썼다.
 
 만기가 가까워질수록 이 위치는 행사가 $K$에 접근하고 분모 $\sqrt\tau$가 작아져 봉우리가 뾰족해진다. **봉우리 근처에서는 작은 주가 변화에도 헤지 주식 수량을 자주 조정해야 한다.**
 
@@ -99,7 +108,17 @@ $$
 
 ## 슬라이드 17 · 세타와 시간 경과
 
-세타를 $\Theta=V_t=-V_\tau$로 정의하면 남은 만기가 줄어드는 달력시간의 변화에 대한 민감도다. 무배당 유럽형 콜·풋은
+세타를 $\Theta=V_t=-V_\tau$로 정의하면 남은 만기가 줄어드는 달력시간의 변화에 대한 민감도다. $\tau=T-t$이므로 시간에 대한 두 미분의 부호가 반대다. 앞 장의 PDE를 $\Theta$에 대해 정리하고 콜가격·델타·감마를 대입하면
+
+$$
+\begin{aligned}
+\Theta_c&=rc-rS\Delta_c-\tfrac12\sigma^2S^2\Gamma_c\\
+&=r\{S\Phi(d_1)-Ke^{-r\tau}\Phi(d_2)\}
+-rS\Phi(d_1)-\frac{S\sigma\phi(d_1)}{2\sqrt\tau}.
+\end{aligned}
+$$
+
+$rS\Phi(d_1)$ 항이 소거된다. 풋은 parity $p=c-S+Ke^{-r\tau}$에서 $S$를 고정하고 $t$로 미분하면 $\Theta_p=\Theta_c+rKe^{-r\tau}$다. $1-\Phi(d_2)=\Phi(-d_2)$를 이용해 정리하면
 
 $$
 \begin{aligned}
@@ -110,7 +129,7 @@ $$
 \end{aligned}
 $$
 
-콜의 세타는 이 가정에서 음수다. 풋은 금리항이 양수라 부호가 상황에 따라 달라질 수 있다. 세타의 ‘하루 값’을 보려면 연 단위 미분값을 거래일 또는 달력일 기준으로 나누되 **사용한 시간 단위**를 표시한다.
+$\sigma>0$, $\tau>0$에서 첫 항은 음수다. 남은 시간이 줄면 큰 가격변화에 따른 옵션의 볼록성 혜택도 줄어든다. $r\geq0$이면 콜의 금리항도 0 이하라 세타가 음수다. 풋은 행사가를 받을 시점이 가까워지는 효과가 양의 금리항으로 나타나므로 전체 부호가 달라질 수 있다. 세타의 ‘하루 값’을 보려면 연 단위 미분값을 거래일 또는 달력일 기준으로 나누되 **사용한 시간 단위**를 표시한다.
 
 ## 슬라이드 18 · 세타–감마 관계의 정확한 조건
 
@@ -151,7 +170,17 @@ $S=50,r=0.05,\sigma=0.30,\tau=0.25$라면 $K\approx51.2017$이다. 52.2017이라
 
 ## 슬라이드 22 · 시간가치와 실현변동의 교환
 
-주가가 행사가 주변에 머무르면 시간이 지나며 옵션의 남은 시간가치가 줄어 short straddle에 유리하다. 큰 움직임이 실현되면 음의 감마 때문에 불리하다. 델타 중립 포트폴리오의 PDE 관계 $\Theta_\Pi-r\Pi=-\tfrac12\sigma_{\mathrm{model}}^2S^2\Gamma_\Pi$를 짧은 기간 손익 근사에 넣으면, 자금조달 수익을 뺀 잔여손익은
+주가가 행사가 주변에 머무르면 시간이 지나며 옵션의 남은 시간가치가 줄어 short straddle에 유리하다. 큰 움직임이 실현되면 음의 감마 때문에 불리하다. 현재 델타가 0인 포트폴리오의 짧은 기간 손익에서 출발해, 같은 모형으로 평가한 PDE 관계를 대입한다.
+
+$$
+\begin{aligned}
+\Delta\Pi&\approx\Theta_\Pi\Delta t
++\tfrac12\Gamma_\Pi(\Delta S)^2,\\
+\Theta_\Pi&=r\Pi-\tfrac12\sigma_{\mathrm{model}}^2S^2\Gamma_\Pi.
+\end{aligned}
+$$
+
+첫 식에서 $r\Pi\Delta t$를 빼고 둘째 식을 대입하면 자금조달 효과를 제외한 잔여손익은
 
 $$
 \Delta\Pi-r\Pi\Delta t\approx
@@ -162,7 +191,19 @@ $\Gamma_\Pi<0$이므로 **실현된 제곱변화가 모형에 반영된 수준�
 
 ## 슬라이드 23 · 베가는 변동성 입력에 대한 민감도
 
-무배당 유럽형 콜·풋의 베가는 같다.
+콜가격 $c=S\Phi(d_1)-Ke^{-r\tau}\Phi(d_2)$에서 $S,K,r,\tau$를 고정하고 $\sigma$만 바꾼다. 앞 장의 밀도 항등식 $S\phi(d_1)=Ke^{-r\tau}\phi(d_2)$와 $d_1-d_2=\sigma\sqrt\tau$를 쓰면
+
+$$
+\begin{aligned}
+\frac{\partial c}{\partial\sigma}
+&=S\phi(d_1)\frac{\partial d_1}{\partial\sigma}
+-Ke^{-r\tau}\phi(d_2)\frac{\partial d_2}{\partial\sigma}\\
+&=S\phi(d_1)\frac{\partial(d_1-d_2)}{\partial\sigma}
+=S\sqrt\tau\,\phi(d_1).
+\end{aligned}
+$$
+
+parity의 $-S+Ke^{-r\tau}$는 변동성과 무관하므로 풋의 베가도 같다.
 
 $$
 \mathcal V_c=\mathcal V_p
@@ -170,11 +211,22 @@ $$
 =S\sqrt\tau\,\phi(d_1)>0.
 $$
 
-내재변동성이 30%에서 31%로 오르면 가격변화의 일차 근사는 $0.01\mathcal V$다. 감마는 **주가가 변할 때 델타가 얼마나 바뀌는지**, 베가는 **가격모형의 변동성 입력을 바꿀 때 옵션가치가 얼마나 바뀌는지**를 나타낸다. 실제 하루 손익에는 주가 변화와 내재변동성 변화가 함께 들어갈 수 있으므로 두 민감도를 분리해 추정한다.
+내재변동성이 30%에서 31%로 오르면 가격변화의 일차 근사는 $0.01\mathcal V$다. 위험중립 기대주가 $Se^{r\tau}$는 그대로인 채 분포가 넓어져 볼록한 지급액의 기대값이 커지는 효과다. 감마는 **주가 변화에 따른 델타 변화**, 베가는 **변동성 입력에 따른 가격 변화**를 측정한다. 두 위험은 실제 손익에 함께 나타날 수 있다.
 
 ## 슬라이드 24 · 로는 금리 민감도
 
-무배당 유럽형 옵션에서
+콜가격에서 금리를 바꾸면 할인인자와 $d_1,d_2$가 함께 바뀐다. $\partial d_1/\partial r=\partial d_2/\partial r=\sqrt\tau/\sigma$이므로
+
+$$
+\begin{aligned}
+\rho_c&=S\phi(d_1)\frac{\sqrt\tau}{\sigma}
++K\tau e^{-r\tau}\Phi(d_2)
+-Ke^{-r\tau}\phi(d_2)\frac{\sqrt\tau}{\sigma}\\
+&=K\tau e^{-r\tau}\Phi(d_2).
+\end{aligned}
+$$
+
+첫째·셋째 항은 밀도 항등식으로 소거된다. 풋은 parity를 미분해 $\rho_p=\rho_c-K\tau e^{-r\tau}$를 얻는다. 따라서
 
 $$
 \rho_c=K\tau e^{-r\tau}\Phi(d_2)>0,\qquad

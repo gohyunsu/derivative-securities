@@ -9,9 +9,10 @@
 -Ke^{-r\tau}Q(S_T&gt;K).\]</div>
 <p><span class="math-inline">\(X=\ln S_T\)</span>, <span class="math-inline">\(m=\ln S_t+(r-\sigma^2/2)\tau\)</span>, <span class="math-inline">\(v=\sigma\sqrt\tau\)</span>라 놓으면 <span class="math-inline">\(X\sim N(m,v^2)\)</span>다. 행사확률은</p>
 <div class="equation">\[Q(S_T&gt;K)=Q(X&gt;\ln K)
+=1-\Phi\!\left(\frac{\ln K-m}{v}\right)
 =\Phi\!\left(\frac{m-\ln K}{v}\right)=\Phi(d_2),
 \quad d_2=\frac{\ln(S_t/K)+(r-\sigma^2/2)\tau}{\sigma\sqrt\tau}.\]</div>
-<p>여기서 <span class="math-inline">\(\Phi\)</span>는 표준정규 누적분포다. <strong><span class="math-inline">\(K\)</span>를 지급하는 상태의 위험중립 확률</strong>이 <span class="math-inline">\(d_2\)</span>항의 역할이다.</p>
+<p>여기서 <span class="math-inline">\(\Phi\)</span>는 표준정규 누적분포다. 표준화한 변수 <span class="math-inline">\(Z=(X-m)/v\)</span>가 경계보다 클 확률을 구하고, 정규분포의 대칭성 <span class="math-inline">\(1-\Phi(z)=\Phi(-z)\)</span>을 사용했다. <strong>행사할 때만 내는 <span class="math-inline">\(K\)</span>에 그 상태의 확률을 곱한 것</strong>이 두 번째 가격항이다.</p>
 </div></div></section><section class="slide" id="s05" data-slide="05"><div class="slide-heading"><span class="slide-index">11 / 05</span><h2>주가가 곱해진 꼬리기댓값</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/11/05.webp" data-zoom-label="11장 슬라이드 05: 주가가 곱해진 꼬리기댓값" aria-label="슬라이드 05 이미지 확대"><img src="../assets/slides/11/05.webp" alt="11장 슬라이드 05: 주가가 곱해진 꼬리기댓값" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 05</figcaption></figure><div class="explanation"><p>첫 항에는 행사확률뿐 아니라 그 상태의 <strong>주가 수준</strong>도 들어간다. <span class="math-inline">\(X\sim N(m,v^2)\)</span>의 밀도를 <span class="math-inline">\(\phi_{m,v}(x)\)</span>라 하면</p>
 <div class="equation">\[E^Q[e^X\mathbf1_{\{X&gt;\ln K\}}]
 =\int_{\ln K}^{\infty}e^x\phi_{m,v}(x)\,dx.\]</div>
@@ -19,7 +20,14 @@
 <div class="equation">\[x-\frac{(x-m)^2}{2v^2}
 =-\frac{[x-(m+v^2)]^2}{2v^2}+m+\frac{v^2}{2}.\]</div>
 <p>즉 주가 <span class="math-inline">\(e^X\)</span>로 가중한 분포는 평균이 <span class="math-inline">\(m+v^2\)</span>로 이동한 정규밀도에 비례한다. 높은 주가일수록 이 항에 더 크게 기여하므로 단순 행사확률 <span class="math-inline">\(\Phi(d_2)\)</span>만 곱하면 부족하다.</p>
-</div></div></section><section class="slide" id="s06" data-slide="06"><div class="slide-heading"><span class="slide-index">11 / 06</span><h2>꼬리적분을 마무리하기</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/11/06.webp" data-zoom-label="11장 슬라이드 06: 꼬리적분을 마무리하기" aria-label="슬라이드 06 이미지 확대"><img src="../assets/slides/11/06.webp" alt="11장 슬라이드 06: 꼬리적분을 마무리하기" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 06</figcaption></figure><div class="explanation"><p>완전제곱 결과를 적분에 넣으면</p>
+</div></div></section><section class="slide" id="s06" data-slide="06"><div class="slide-heading"><span class="slide-index">11 / 06</span><h2>꼬리적분을 마무리하기</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/11/06.webp" data-zoom-label="11장 슬라이드 06: 꼬리적분을 마무리하기" aria-label="슬라이드 06 이미지 확대"><img src="../assets/slides/11/06.webp" alt="11장 슬라이드 06: 꼬리적분을 마무리하기" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 06</figcaption></figure><div class="explanation"><p>완전제곱 결과를 넣으면 적분 안에 평균 <span class="math-inline">\(m+v^2\)</span>, 표준편차 <span class="math-inline">\(v\)</span>인 정규밀도가 남는다. <span class="math-inline">\(z=[x-(m+v^2)]/v\)</span>로 치환하면</p>
+<div class="equation">\[\begin{aligned}
+E^Q[e^X\mathbf1_{\{X&gt;\ln K\}}]
+&amp;=e^{m+v^2/2}\int_{(\ln K-m-v^2)/v}^{\infty}\phi(z)\,dz\\
+&amp;=e^{m+v^2/2}
+\left[1-\Phi\!\left(\frac{\ln K-m-v^2}{v}\right)\right].
+\end{aligned}\]</div>
+<p>다시 정규분포의 대칭성을 쓰면</p>
 <div class="equation">\[E^Q[S_T\mathbf1_{\{S_T&gt;K\}}]
 =e^{m+v^2/2}\Phi\!\left(\frac{m+v^2-\ln K}{v}\right).\]</div>
 <p><span class="math-inline">\(e^{m+v^2/2}=S_te^{r\tau}\)</span>이고 두 번째 표준점수를</p>
@@ -49,10 +57,11 @@ d_{1,2}=\frac{\ln(S_t/K)+(r\pm\sigma^2/2)\tau}{\sigma\sqrt\tau}.\]</div>
 <div class="equation">\[\frac{\phi(d_2)}{\phi(d_1)}
 =e^{(d_1^2-d_2^2)/2}
 =\frac{S e^{r\tau}}{K}.\]</div>
+<p>중간 지수를 풀면 <span class="math-inline">\(v=\sigma\sqrt\tau\)</span>에 대해 <span class="math-inline">\((d_1^2-d_2^2)/2=d_1v-v^2/2=\ln(S/K)+r\tau\)</span>다. 또한 <span class="math-inline">\(\partial d_1/\partial S=\partial d_2/\partial S=1/(S\sigma\sqrt\tau)\)</span>이므로 두 확률항의 미분계수가 같아 위 항등식으로 정확히 상쇄된다. 주가가 오르면 행사확률과 행사 시 지급액이 함께 바뀌는데, 그 효과를 모두 계산한 결과가 델타다.</p>
 <p><span class="math-inline">\(\Phi(d_1)\)</span>은 <strong>위험중립 행사확률 <span class="math-inline">\(\Phi(d_2)\)</span>과 다른 수치</strong>이며, 콜가격의 주가 민감도다.</p>
 </div></div></section><section class="slide" id="s14" data-slide="14"><div class="slide-heading"><span class="slide-index">11 / 14</span><h2>풋 델타와 parity의 미분</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/11/14.webp" data-zoom-label="11장 슬라이드 14: 풋 델타와 parity의 미분" aria-label="슬라이드 14 이미지 확대"><img src="../assets/slides/11/14.webp" alt="11장 슬라이드 14: 풋 델타와 parity의 미분" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 14</figcaption></figure><div class="explanation"><p><span class="math-inline">\(p=c-S+Ke^{-r\tau}\)</span>를 <span class="math-inline">\(S\)</span>로 미분하면</p>
 <div class="equation">\[\Delta_p=\Delta_c-1=\Phi(d_1)-1=-\Phi(-d_1).\]</div>
-<p>따라서 <span class="math-inline">\(-1&lt;\Delta_p&lt;0\)</span>, <span class="math-inline">\(0&lt;\Delta_c&lt;1\)</span>이고 <span class="math-inline">\(\Delta_c-\Delta_p=1\)</span>이다. 풋을 매도해 가격 하락 위험을 가진 사람은 <strong>음의 델타를 상쇄할 주식 포지션</strong>을 계산할 수 있다. 델타는 현재의 국소 민감도이므로 주가나 남은 만기가 바뀌면 다시 계산한다.</p>
+<p>따라서 <span class="math-inline">\(-1&lt;\Delta_p&lt;0\)</span>, <span class="math-inline">\(0&lt;\Delta_c&lt;1\)</span>이고 <span class="math-inline">\(\Delta_c-\Delta_p=1\)</span>이다. 이는 옵션 <strong>매수</strong>의 델타다. 풋 1개를 매도하면 포지션의 델타는 <span class="math-inline">\(-\Delta_p&gt;0\)</span>이므로, 주식 수량 <span class="math-inline">\(x\)</span>를 <span class="math-inline">\(-\Delta_p+x=0\)</span>에 맞춰 <span class="math-inline">\(x=\Delta_p&lt;0\)</span>, 즉 공매도로 정한다. 예를 들어 풋 델타가 <span class="math-inline">\(-0.4\)</span>이면 풋 매도 1개에는 주식 0.4주 매도가 대응한다. 주가나 남은 만기가 바뀌면 델타와 헤지 수량도 다시 계산한다.</p>
 </div></div></section><section class="slide" id="s15" data-slide="15"><div class="slide-heading"><span class="slide-index">11 / 15</span><h2>내재변동성은 가격에서 역산한다</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/11/15.webp" data-zoom-label="11장 슬라이드 15: 내재변동성은 가격에서 역산한다" aria-label="슬라이드 15 이미지 확대"><img src="../assets/slides/11/15.webp" alt="11장 슬라이드 15: 내재변동성은 가격에서 역산한다" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 15</figcaption></figure><div class="explanation"><p>내재변동성은 과거 수익률에서 계산한 변동성이 아니라 <strong>현재 옵션가격을 설명하도록 역산한 변동성</strong>이다. <span class="math-inline">\(S,K,r,\tau\)</span>와 시장가격 <span class="math-inline">\(c_{\mathrm{mkt}}\)</span>가 주어지면 <span class="math-inline">\(c_{\mathrm{BS}}(\sigma)=c_{\mathrm{mkt}}\)</span>를 만족하는 <span class="math-inline">\(\sigma\)</span>를 찾는다. 따라서 내재변동성은 모형을 통한 시장가격의 표현이지 미래 실현변동성의 확정적인 예측값은 아니다.</p>
 <div class="equation">\[c_{\mathrm{BS}}(\sigma_{\mathrm{impl}})=c_{\mathrm{mkt}}.\]</div>
 <p>정규적인 유럽형 옵션의 vega는 양수이므로 허용 가능한 가격 범위 안에서는 가격이 높을수록 역산한 변동성도 높다.</p>

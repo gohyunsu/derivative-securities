@@ -21,8 +21,22 @@ C_u=58.0917-52=6.0917,\quad C_d=0.\]</div>
 </div></div></section><section class="slide" id="s07" data-slide="07"><div class="slide-heading"><span class="slide-index">09 / 07</span><h2>복제식을 일반형으로 풀기</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/09/07.webp" data-zoom-label="09장 슬라이드 07: 복제식을 일반형으로 풀기" aria-label="슬라이드 07 이미지 확대"><img src="../assets/slides/09/07.webp" alt="09장 슬라이드 07: 복제식을 일반형으로 풀기" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 07</figcaption></figure><div class="explanation"><p>콜 1개의 두 지급액을 주식 <span class="math-inline">\(\Delta\)</span>주와 만기 확정액 <span class="math-inline">\(B_T\)</span>로 복제한다.</p>
 <div class="equation">\[\Delta S_u+B_T=C_u,\qquad
 \Delta S_d+B_T=C_d.\]</div>
-<p>두 식을 빼면 <span class="math-inline">\(\Delta=(C_u-C_d)/(S_u-S_d)\)</span>다. 다시 대입하면 <span class="math-inline">\(B_T=(uC_d-dC_u)/(u-d)\)</span>이고, 오늘 가격은 <span class="math-inline">\(c=\Delta S_0+e^{-rT}B_T\)</span>다. <span class="math-inline">\(\Delta\)</span>는 콜 1개를 복제하는 <strong>주식 수량</strong>이고, 앞의 주식 1주와 콜 매도 수량은 <span class="math-inline">\(\alpha_C=-1/\Delta\)</span>다. 이 관계는 포트폴리오의 기준 수량만 바꾼 것이다.</p>
+<p>두 식을 빼면 상태에 따라 달라지지 않는 <span class="math-inline">\(B_T\)</span>가 사라진다. 따라서 주식 수량과 채권의 만기금액을 차례로 구할 수 있다.</p>
+<div class="equation">\[\begin{aligned}
+\Delta(S_u-S_d)&amp;=C_u-C_d,\\
+\Delta&amp;=\frac{C_u-C_d}{S_0(u-d)},\\
+B_T&amp;=C_d-\Delta S_0d\\
+&amp;=\frac{(u-d)C_d-d(C_u-C_d)}{u-d}
+=\frac{uC_d-dC_u}{u-d}.
+\end{aligned}\]</div>
+<p>오늘 주식 매입비는 <span class="math-inline">\(\Delta S_0\)</span>, 채권의 현재가치는 <span class="math-inline">\(e^{-rT}B_T\)</span>이므로 <span class="math-inline">\(c=\Delta S_0+e^{-rT}B_T\)</span>다. 예제에서는 <span class="math-inline">\(\Delta\approx0.4046\)</span>, <span class="math-inline">\(B_T\approx-17.4119\)</span>이다. 즉 주식 매입비 약 20.2298 중 약 17.1956을 빌려 조달해 오늘 순비용 약 3.0341로 콜을 복제한다. <strong>주식은 상태 간 지급액 차이를, 차입은 두 상태의 지급액 수준을 맞춘다.</strong> 앞의 주식 1주 기준 포트폴리오와는 <span class="math-inline">\(\alpha_C=-1/\Delta\)</span> 관계다.</p>
 <figure class="concept-figure"><img src="../assets/figures/binomial-replication.svg" alt="두 상태의 콜 지급액을 주식과 채무로 복제" loading="lazy"><figcaption>두 상태의 콜 지급액을 주식과 채무로 복제</figcaption></figure></div></div></section><section class="slide" id="s08" data-slide="08"><div class="slide-heading"><span class="slide-index">09 / 08</span><h2>위험중립확률이 나타나는 이유</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/09/08.webp" data-zoom-label="09장 슬라이드 08: 위험중립확률이 나타나는 이유" aria-label="슬라이드 08 이미지 확대"><img src="../assets/slides/09/08.webp" alt="09장 슬라이드 08: 위험중립확률이 나타나는 이유" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 08</figcaption></figure><div class="explanation"><p>위험중립확률은 <strong>실제 상승확률의 추정치가 아니라 복제가격을 확률의 형태로 정리한 가중치</strong>다. 주식과 채권으로 콜을 복제한 식에서 상승·하락 지급액의 계수를 모으면</p>
+<div class="equation">\[\begin{aligned}
+c&amp;=\frac{C_u-C_d}{u-d}
++e^{-rT}\frac{uC_d-dC_u}{u-d}\\
+&amp;=e^{-rT}\frac{e^{rT}(C_u-C_d)+uC_d-dC_u}{u-d}.
+\end{aligned}\]</div>
+<p>분자에서 <span class="math-inline">\(C_u\)</span>의 계수는 <span class="math-inline">\(e^{rT}-d\)</span>, <span class="math-inline">\(C_d\)</span>의 계수는 <span class="math-inline">\(u-e^{rT}\)</span>다. 따라서</p>
 <div class="equation">\[\begin{aligned}
 c&amp;=e^{-rT}\left\{
 \frac{e^{rT}-d}{u-d}C_u+
@@ -31,6 +45,7 @@ c&amp;=e^{-rT}\left\{
 q&amp;=\frac{e^{rT}-d}{u-d}.
 \end{aligned}\]</div>
 <p><span class="math-inline">\(q\)</span>는 <strong>주가의 위험중립 기대 총수익률이 무위험 총수익률과 같도록</strong> 만든 가중치다. 숫자를 넣으면 <span class="math-inline">\(q\approx0.50434\)</span>이고 <span class="math-inline">\(c=e^{-0.0125}(0.50434\times6.0917)\approx3.0341\)</span>이다. <span class="math-inline">\(d&lt;e^{rT}&lt;u\)</span>이면 <span class="math-inline">\(0&lt;q&lt;1\)</span>이고, 이 범위를 벗어나면 주식과 채권 사이에서 차익거래가 가능하다. <a href="https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/options/">MIT의 무차익 이항가격 설명</a>.</p>
+<p>실제로 <span class="math-inline">\(qu+(1-q)d=d+q(u-d)=e^{rT}\)</span>이고 두 가중치의 합은 1이다. 무위험 성장배수 <span class="math-inline">\(e^{rT}\)</span>가 두 주가 성장배수 사이에 있어야 양의 가중치가 가능하다. <span class="math-inline">\(e^{rT}\leq d\)</span>이면 돈을 빌려 주식을 사고, <span class="math-inline">\(e^{rT}\geq u\)</span>이면 주식을 공매도해 대금을 예금하면 두 상태에서 손실 없이 적어도 한 상태에서 이익을 얻는다. 여기서는 두 상태의 실제 확률이 양수이고 차입·공매도가 가능하다고 가정한다.</p>
 </div></div></section><section class="slide" id="s09" data-slide="09"><div class="slide-heading"><span class="slide-index">09 / 09</span><h2>두 상태와 두 독립 자산의 완전성</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/09/09.webp" data-zoom-label="09장 슬라이드 09: 두 상태와 두 독립 자산의 완전성" aria-label="슬라이드 09 이미지 확대"><img src="../assets/slides/09/09.webp" alt="09장 슬라이드 09: 두 상태와 두 독립 자산의 완전성" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 09</figcaption></figure><div class="explanation"><p>주식은 두 상태에서 <span class="math-inline">\((S_u,S_d)\)</span>, 만기에 1을 주는 채권은 <span class="math-inline">\((1,1)\)</span>을 지급한다. 상승·하락 상태의 지급액을 맞추는 식은 두 개이고, 조정할 수 있는 수량도 주식과 채권 두 개다. <span class="math-inline">\(S_u\ne S_d\)</span>이면 두 식은 독립적이므로 원하는 지급액 <span class="math-inline">\((H_u,H_d)\)</span>를 만드는 수량이 <strong>하나로 정해진다</strong>. 행렬로 표현하면 두 지급벡터를 열로 놓은 행렬의 행렬식이 <span class="math-inline">\(S_u-S_d\ne0\)</span>이라는 뜻이다. 상태가격 <span class="math-inline">\(\lambda_u,\lambda_d\)</span>를</p>
 <div class="equation">\[S_0=\lambda_uS_u+\lambda_dS_d,\qquad
 e^{-rT}=\lambda_u+\lambda_d\]</div>
