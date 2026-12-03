@@ -116,6 +116,10 @@ fs.mkdirSync(path.join(docs,'lecture'),{recursive:true});
 fs.mkdirSync(path.join(docs,'assets'),{recursive:true});
 writeIndex();
 chapters.forEach(writeLecture);
-const search=chapters.flatMap(c=>c.slides.map(s=>({chapter:c.id, chapterTitle:c.title, slide:s.number, title:s.title, text:s.markdown.replace(/<[^>]+>|\$\$?/g,' ').replace(/[*_`#|\\]/g,' ').replace(/\s+/g,' ')})));
+const search=chapters.flatMap(c=>c.slides.map(s=>({
+  chapter:c.id, chapterTitle:c.title, slide:s.number, title:s.title,
+  text:s.markdown.replace(/\[([^\]\n]+)\]\([^\s)]+\)/g,'$1')
+    .replace(/<[^>]+>|\$\$?/g,' ').replace(/[*_`#|\\]/g,' ').replace(/\s+/g,' '),
+})));
 fs.writeFileSync(path.join(docs,'assets','search-index.js'),`window.GUIDE_SEARCH=${JSON.stringify(search)};\n`);
 console.log(`Built site with ${chapters.length} lecture pages and ${search.length} slide sections`);
