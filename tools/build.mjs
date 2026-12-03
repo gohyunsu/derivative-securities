@@ -6,18 +6,18 @@ const root = path.resolve(import.meta.dirname, '..');
 const docs = path.join(root, 'docs');
 const courseTitle = '주식, 채권, 파생금융상품 3: 실증';
 const lectures = [
-  {id:'01', file:'01-introduction.md', title:'파생상품을 공부하는 언어', short:'현금흐름·할인·복제의 출발점', count:7, color:'blue', flow:['누가 무엇을 지급하나','현금흐름을 언제 할인하나','같은 지급액의 가격은?']},
-  {id:'02', file:'02-basics.md', title:'파생상품의 구조와 시장 참여자', short:'지급액·위험 이전·거래 목적', count:14, color:'teal', flow:['지급함수로 노출 파악','기존 위험과 합산','헤지·투기·차익거래 구별']},
-  {id:'03', file:'03-volatility-and-losses.md', title:'변동성, 시장의 성장, 대형 손실', short:'변동성·레버리지·유동성 위험', count:36, color:'amber', flow:['변동성이 키운 거래 수요','레버리지와 자금 압박','대형 손실이 커진 과정']},
-  {id:'04', file:'04-forward-futures-mechanics.md', title:'선도·선물의 계약과 결제', short:'청산소·증거금·정산 시점', count:30, color:'blue', flow:['선도·선물의 만기 손익','청산과 증거금','만기 전 현금 부담']},
-  {id:'05', file:'05-forward-pricing.md', title:'선도가격, 보유비용, 베이시스', short:'무차익·보유비용·베이시스', count:24, color:'teal', flow:['현물 보유로 만기 인도 복제','금리·배당·보관비 반영','베이시스·차익거래 판단']},
-  {id:'06', file:'06-hedging-and-cfar.md', title:'선도 헤지와 현금흐름의 하방위험', short:'헤지 수량·기대값·하방위험', count:24, color:'amber', flow:['기업의 기존 현금흐름','헤지 계약 수량 선택','평균과 하방위험 비교']},
-  {id:'07', file:'07-option-basics.md', title:'옵션의 권리와 무차익 가격관계', short:'선택권·프리미엄·가격 경계', count:22, color:'blue', flow:['권리와 의무 구별','지급액·프리미엄 분리','무차익 경계·풋–콜 패리티']},
-  {id:'08', file:'08-option-strategies.md', title:'옵션 조합이 만드는 손익 구조', short:'지급액 합산·손익 한도·변동폭', count:31, color:'teal', flow:['계약별 지급액 합산','행사가에서 바뀌는 손익 기울기','손익 한도·방향·변동폭']},
-  {id:'09', file:'09-binomial-option-pricing.md', title:'이항모형으로 옵션가격을 유도하기', short:'두 상태 복제·위험중립가격', count:27, color:'amber', flow:['두 미래 상태 설정','주식·채권으로 지급액 복제','위험중립가격·조기행사']},
-  {id:'10', file:'10-continuous-time-and-pde.md', title:'연속시간 주가과정과 옵션가격의 기본 PDE', short:'주가 확률과정·델타·PDE', count:15, color:'blue', flow:['주가 충격을 확률과정으로','델타로 공통 위험 상쇄','무차익 PDE 도출']},
-  {id:'11', file:'11-black-scholes-pricing.md', title:'Black–Scholes 가격과 시장의 변동성', short:'무차익해·델타·내재변동성', count:18, color:'teal', flow:['위험중립분포로 지급액 평가','만기 현금흐름 할인','가격 공식·델타·내재변동성']},
-  {id:'12', file:'12-option-greeks-and-hedging.md', title:'Greeks와 실제 옵션 헤지', short:'민감도·헤지오차·잔여위험', count:25, color:'amber', flow:['가격의 국소 민감도 계산','델타·감마 중립 수량','헤지오차·잔여위험 평가']},
+  {id:'01', file:'01-introduction.md', title:'파생상품을 공부하는 언어', short:'현금흐름·할인·복제의 출발점', count:7, color:'blue', flow:['기준 가격과 지급일 확인','미래 금액을 현재가치로 환산','같은 지급액의 비용 비교']},
+  {id:'02', file:'02-basics.md', title:'파생상품의 구조와 시장 참여자', short:'지급액·위험 이전·거래 목적', count:14, color:'teal', flow:['계약의 지급액 계산','기존 현금흐름에 합산','거래가 바꾼 위험 확인']},
+  {id:'03', file:'03-volatility-and-losses.md', title:'변동성, 시장의 성장, 대형 손실', short:'변동성·레버리지·유동성 위험', count:36, color:'amber', flow:['변동성과 헤지 수요','가격 손실과 현금 부족','대형 손실의 원인']},
+  {id:'04', file:'04-forward-futures-mechanics.md', title:'선도·선물의 계약과 결제', short:'청산소·증거금·정산 시점', count:30, color:'blue', flow:['승수로 계약손익 계산','정산일의 계좌 잔고 확인','반대매매 또는 만기 결제']},
+  {id:'05', file:'05-forward-pricing.md', title:'선도가격, 보유비용, 베이시스', short:'무차익·보유비용·베이시스', count:24, color:'teal', flow:['만기 자산을 얻는 두 경로','이자·배당·보관비 비교','차익거래가 가능한 가격']},
+  {id:'06', file:'06-hedging-and-cfar.md', title:'선도 헤지와 현금흐름의 하방위험', short:'헤지 수량·기대값·하방위험', count:24, color:'amber', flow:['사업의 환율 민감도 계산','평균과 하위 5% 비교','필요 자금에 맞춰 수량 선택']},
+  {id:'07', file:'07-option-basics.md', title:'옵션의 권리와 무차익 가격관계', short:'선택권·프리미엄·가격 경계', count:22, color:'blue', flow:['행사 여부와 지급액','프리미엄과 손익분기점','가격 경계와 put–call parity']},
+  {id:'08', file:'08-option-strategies.md', title:'옵션 조합이 만드는 손익 구조', short:'지급액 합산·손익 한도·변동폭', count:31, color:'teal', flow:['행사가별 지급액 합산','순프리미엄 반영','이익과 손실의 구간 확인']},
+  {id:'09', file:'09-binomial-option-pricing.md', title:'이항모형으로 옵션가격을 유도하기', short:'두 상태 복제·위험중립가격', count:27, color:'amber', flow:['상승·하락 때의 지급액','주식·채권으로 복제','중간 노드의 가격과 행사 판단']},
+  {id:'10', file:'10-continuous-time-and-pde.md', title:'연속시간 주가과정과 옵션가격의 기본 PDE', short:'주가 확률과정·델타·PDE', count:15, color:'blue', flow:['주가 충격을 확률과정으로 표현','델타로 공통 충격 상쇄','무위험 수익률에서 가격방정식 유도']},
+  {id:'11', file:'11-black-scholes-pricing.md', title:'Black–Scholes 가격과 시장의 변동성', short:'위험중립 가격·델타·내재변동성', count:18, color:'teal', flow:['행사하는 상태의 현금흐름','위험중립 기댓값과 할인','시장가격에서 내재변동성 역산']},
+  {id:'12', file:'12-option-greeks-and-hedging.md', title:'Greeks와 실제 옵션 헤지', short:'민감도·헤지오차·잔여위험', count:25, color:'amber', flow:['주가·시간·변동성별 민감도','델타·감마에 맞춘 수량','예측 손익과 실제 손익 비교']},
 ];
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const clarificationSource = fs.readFileSync(path.join(root, 'content', 'clarifications.md'), 'utf8').replaceAll('\r\n','\n');
@@ -94,7 +94,7 @@ function shell(title, body, {prefix='', current=''}={}) {
 
 function writeIndex() {
   const cards=chapters.map(c=>`<a class="overview-card card-${c.color}" href="lecture/${c.id}.html"><div class="overview-card-top"><span>${c.id}</span><span>${c.count}개 슬라이드</span></div><h3>${esc(c.title)}</h3><p>${esc(c.short)}</p><div class="card-arrow">학습하기 <span>↗</span></div></a>`).join('');
-const body=`<main class="home-main"><section class="home-hero"><div class="eyebrow">${esc(courseTitle)}</div><h1>현금흐름에서<br><em>헤지와 옵션가격</em>까지</h1><p>위험을 왜 거래하고, 그 계약의 가격은 어떻게 정해질까? 현금흐름과 무차익 원리에서 출발해 선도·선물의 가격, 기업의 헤지, 옵션 복제와 실제 위험관리까지 연결한다.</p><div class="hero-actions"><a class="primary-button" href="lecture/01.html">처음부터 읽기 <span>→</span></a><span>${chapters.length}개 장 · ${chapters.reduce((n,c)=>n+c.count,0)}개 슬라이드</span></div><div class="hero-formula" aria-label="선도계약의 만기 손익">\\[\\Pi_T=Q(S_T-K)\\]</div></section><section class="learning-path"><div class="section-kicker">학습 경로</div><h2>현금흐름에서 복제가격까지</h2><div class="path-line"><span>위험 이전</span><b>→</b><span>계약과 결제</span><b>→</b><span>무차익 가격</span><b>→</b><span>헤지 수량</span><b>→</b><span>옵션 복제</span></div><div class="overview-grid">${cards}</div></section><section class="home-note"><h2>읽는 방법</h2><p>먼저 각 장의 개념 흐름을 읽고, 슬라이드 그림과 오른쪽 설명을 함께 보세요. 수식은 무엇을 복제하거나 상쇄하는지부터 이해한 뒤 현금흐름과 단위를 검산하면 됩니다. 심화 질문은 필요할 때 펼치고, 이미지를 클릭해 도표를 확대할 수 있습니다.</p></section><footer class="site-footer">${courseTitle}</footer></main>`;
+const body=`<main class="home-main"><section class="home-hero"><div class="eyebrow">${esc(courseTitle)}</div><h1>현금흐름에서<br><em>헤지와 옵션가격</em>까지</h1><p>달러 비용을 미리 고정하려면 어떤 계약을 맺어야 할까? 선도·선물의 지급액과 가격에서 출발해 옵션이 위험을 어떻게 바꾸고, 그 선택권에 왜 가격이 붙는지 살펴봅니다.</p><div class="hero-actions"><a class="primary-button" href="lecture/01.html">처음부터 읽기 <span>→</span></a><span>${chapters.length}개 장 · ${chapters.reduce((n,c)=>n+c.count,0)}개 슬라이드</span></div><div class="hero-formula" aria-label="선도계약의 만기 손익">\\[\\Pi_T=Q(S_T-K)\\]</div></section><section class="learning-path"><h2>강의 목차</h2><div class="path-line"><span>위험 이전</span><b>→</b><span>계약과 결제</span><b>→</b><span>무차익 가격</span><b>→</b><span>헤지 수량</span><b>→</b><span>옵션 복제</span></div><div class="overview-grid">${cards}</div></section><section class="home-note"><h2>읽는 방법</h2><p>슬라이드와 설명을 함께 읽으며 누가 언제 얼마를 주고받는지 먼저 확인해 보세요. 그림은 눌러서 확대할 수 있고, 검색으로 다른 장의 관련 개념을 찾아갈 수 있습니다.</p></section><footer class="site-footer">${courseTitle}</footer></main>`;
   fs.writeFileSync(path.join(docs,'index.html'),shell('전체 목차',body));
 }
 function writeLecture(chapter,index) {
