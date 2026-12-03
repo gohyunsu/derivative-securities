@@ -67,8 +67,9 @@ kbd{border:1px solid var(--line);border-radius:4px;min-width:20px;text-align:cen
 .explanation strong{font-weight:750;color:#173655}
 .explanation a{font-weight:650;text-decoration:underline;text-decoration-color:#9bb7cc;text-underline-offset:3px}
 .explanation code{background:#eaf0f4;color:#1a465e;border-radius:4px;padding:1px 4px;font-size:.9em;word-break:break-word}
-.explanation table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;margin:19px 0;min-width:360px}
+.explanation table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;margin:19px 0}
 .explanation th,.explanation td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.explanation th[align=right],.explanation td[align=right]{text-align:right}
 .explanation th{background:#edf3f6;font-weight:750}
 .explanation tr:last-child td{border-bottom:2px solid #bccbd6}
 .explanation:has(table){overflow-x:auto}

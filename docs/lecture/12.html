@@ -15,7 +15,7 @@
 &amp;\quad+\tfrac12c_{SS}(\Delta S)^2+c_{tS}\Delta t\Delta S\\
 &amp;\quad+\tfrac12c_{tt}(\Delta t)^2.
 \end{aligned}\]</div>
-<p><span class="math-inline">\(\alpha=-c_S\)</span>이면 작은 주가 변화의 일차 효과가 상쇄된다. 그래도 시간이 흐르고 옵션가격의 기울기가 바뀌므로 세타와 감마 효과는 남는다. <span class="math-inline">\(\tfrac12\Gamma(\Delta S)^2\)</span>의 부호는 주가 변화 방향과 무관하게 감마의 부호로 정해진다.</p>
+<p>주식 수량을 <span class="math-inline">\(\alpha=-c_S\)</span>로 정하면 <span class="math-inline">\((c_S+\alpha)\Delta S\)</span>가 사라진다. 남은 항 중 <span class="math-inline">\(c_t\Delta t\)</span>는 <strong>세타가 만드는 시간 효과</strong>이고, <span class="math-inline">\(\tfrac12c_{SS}(\Delta S)^2\)</span>는 <strong>감마가 만드는 곡률 효과</strong>다. <span class="math-inline">\(\Delta S\)</span>를 제곱하므로 곡률 효과는 주가가 어느 쪽으로 움직여도 감마와 같은 부호를 갖는다.</p>
 </div></div></section><section class="slide" id="s06" data-slide="06"><div class="slide-heading"><span class="slide-index">12 / 06</span><h2>KOSPI200 하루 헤지오차를 계산하기</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/12/06.webp" data-zoom-label="12장 슬라이드 06: KOSPI200 하루 헤지오차를 계산하기" aria-label="슬라이드 06 이미지 확대"><img src="../assets/slides/12/06.webp" alt="12장 슬라이드 06: KOSPI200 하루 헤지오차를 계산하기" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 06</figcaption></figure><div class="explanation"><p>2004년 5월 10일 지수는 102.83, 콜가격은 3.95, 델타는 0.549였다. 다음 관측치에서 지수는 105.04, 콜가격은 4.90이다. 전일 델타로 예상한 콜 상승폭은 <span class="math-inline">\(0.549(105.04-102.83)\approx1.213\)</span>, 실제 상승폭은 0.950이므로 오차는 약 <span class="math-inline">\(-0.263\)</span>이다. 표의 <span class="math-inline">\(-0.262\)</span>와는 표시된 입력값의 반올림 범위에서 맞는다. 헤지 주식은 전일 델타로 정했으므로 다음 날 델타를 소급해서 쓰지 않는다.</p>
 </div></div></section><section class="slide" id="s07" data-slide="07"><div class="slide-heading"><span class="slide-index">12 / 07</span><h2>오차 그래프에서 읽을 것</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/12/07.webp" data-zoom-label="12장 슬라이드 07: 오차 그래프에서 읽을 것" aria-label="슬라이드 07 이미지 확대"><img src="../assets/slides/12/07.webp" alt="12장 슬라이드 07: 오차 그래프에서 읽을 것" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 07</figcaption></figure><div class="explanation"><p>지수와 내재변동성은 각자 표시된 세로축에서 읽는다. 헤지 그래프에서는 <strong>일별 오차</strong>가 크게 튄 날과 <strong>누적오차</strong>가 한쪽으로 쌓인 기간을 찾아보자. 오차가 특정 날에 튀면 그날 지수와 내재변동성 변화부터 비교하고, 여러 날 누적되면 시간이 흐르는 효과까지 살펴본다.</p>
 </div></div></section><section class="slide" id="s08" data-slide="08"><div class="slide-heading"><span class="slide-index">12 / 08</span><h2>감마는 델타의 변화율</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/12/08.webp" data-zoom-label="12장 슬라이드 08: 감마는 델타의 변화율" aria-label="슬라이드 08 이미지 확대"><img src="../assets/slides/12/08.webp" alt="12장 슬라이드 08: 감마는 델타의 변화율" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 08</figcaption></figure><div class="explanation"><p>감마는 <span class="math-inline">\(\Gamma=\partial\Delta/\partial S=V_{SS}\)</span>다. 무배당 유럽형 콜의 델타 <span class="math-inline">\(\Phi(d_1)\)</span>을 주가로 한 번 더 미분한다. <span class="math-inline">\(\Phi'(x)=\phi(x)\)</span>이고 <span class="math-inline">\(d_1\)</span>에서 주가가 들어가는 항은 <span class="math-inline">\(\ln S/(\sigma\sqrt\tau)\)</span>이므로</p>
@@ -31,14 +31,57 @@
 S=K e^{-(r+3\sigma^2/2)\tau}.\]</div>
 <p><span class="math-inline">\(\partial d_1/\partial\ln S=1/(\sigma\sqrt\tau)\)</span>이므로 이 식을 한 번 더 미분하면 <span class="math-inline">\(-1/(\sigma^2\tau)&lt;0\)</span>이다. 따라서 위의 정지점이 감마의 최대점이다.</p>
 <p>만기가 가까워질수록 이 위치는 행사가 <span class="math-inline">\(K\)</span>에 접근하고 분모 <span class="math-inline">\(\sqrt\tau\)</span>가 작아져 봉우리가 뾰족해진다. <strong>봉우리 근처에서는 작은 주가 변화에도 헤지 주식 수량을 자주 조정해야 한다.</strong></p>
-</div></div></section><section class="slide" id="s10" data-slide="10"><div class="slide-heading"><span class="slide-index">12 / 10</span><h2>델타 근사와 감마 보정</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/12/10.webp" data-zoom-label="12장 슬라이드 10: 델타 근사와 감마 보정" aria-label="슬라이드 10 이미지 확대"><img src="../assets/slides/12/10.webp" alt="12장 슬라이드 10: 델타 근사와 감마 보정" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 10</figcaption></figure><div class="explanation"><p>시간과 변동성 등을 고정하고 델타 0.5, 감마 0.04인 콜의 가격을 근사해 보자. 주가가 5 오르면 일차항은 <span class="math-inline">\(0.5(5)=2.5\)</span>, 감마 보정은 <span class="math-inline">\(\tfrac12(0.04)(5^2)=0.5\)</span>이므로 가격이 약 3 오른다. 주가가 5 내리면 일차항만 <span class="math-inline">\(-2.5\)</span>로 바뀌어 가격이 약 2 내린다. <strong>양의 감마는 같은 폭에서 상승 이익을 키우고 하락 손실을 줄인다.</strong> 움직임이 커질수록 감마 자체도 달라지므로 이 식은 현재 주가 근처의 근사다.</p>
+</div></div></section><section class="slide" id="s10" data-slide="10"><div class="slide-heading"><span class="slide-index">12 / 10</span><h2>델타 근사와 감마 보정</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/12/10.webp" data-zoom-label="12장 슬라이드 10: 델타 근사와 감마 보정" aria-label="슬라이드 10 이미지 확대"><img src="../assets/slides/12/10.webp" alt="12장 슬라이드 10: 델타 근사와 감마 보정" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 10</figcaption></figure><div class="explanation"><p>시간과 변동성 등을 고정한 채 델타 0.5, 감마 0.04인 콜에서 주가가 5만큼 움직인다고 하자. 감마항은 어느 쪽이든 <span class="math-inline">\(\tfrac12(0.04)(5^2)=0.5\)</span>다.</p>
+<table>
+<thead>
+<tr>
+<th align="right">주가 변화</th>
+<th align="right">델타 근사</th>
+<th align="right">감마 보정</th>
+<th align="right">합계</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">+5</td>
+<td align="right">+2.5</td>
+<td align="right">+0.5</td>
+<td align="right">+3.0</td>
+</tr>
+<tr>
+<td align="right">−5</td>
+<td align="right">−2.5</td>
+<td align="right">+0.5</td>
+<td align="right">−2.0</td>
+</tr>
+</tbody></table>
+<p>양의 감마는 가격곡선을 접선보다 위로 올린다. 그래서 델타만 계산했을 때보다 상승 이익은 크고 하락 손실은 작다. 주가가 크게 움직이면 감마도 변하므로 현재 가격 근처에서 쓰는 근사다.</p>
 </div></div></section><section class="slide" id="s11" data-slide="11"><div class="slide-heading"><span class="slide-index">12 / 11</span><h2>주식과 다른 옵션으로 두 민감도를 맞추기</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/12/11.webp" data-zoom-label="12장 슬라이드 11: 주식과 다른 옵션으로 두 민감도를 맞추기" aria-label="슬라이드 11 이미지 확대"><img src="../assets/slides/12/11.webp" alt="12장 슬라이드 11: 주식과 다른 옵션으로 두 민감도를 맞추기" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 11</figcaption></figure><div class="explanation"><p>목표 옵션을 <strong>1개 매도</strong>한 포지션을 헤지한다고 하자. 헤지용 주식 <span class="math-inline">\(x\)</span>주와 다른 옵션 <span class="math-inline">\(y\)</span>개를 사서 <span class="math-inline">\(\Pi=-c^{(1)}+xS+yc^{(2)}\)</span>를 만든다. 주식의 감마가 0이므로 먼저</p>
 <div class="equation">\[-\Gamma_1+y\Gamma_2=0
 \quad\Longrightarrow\quad y=\frac{\Gamma_1}{\Gamma_2}\]</div>
-<p>를 풀고, 이어서 델타 조건 <span class="math-inline">\(-\Delta_1+x+y\Delta_2=0\)</span>에서 <span class="math-inline">\(x=\Delta_1-y\Delta_2\)</span>를 구한다. <span class="math-inline">\(\Gamma_2=0\)</span>이면 그 옵션으로 감마를 맞출 수 없다. 모든 수량은 <strong>같은 기초수량과 계약 승수</strong> 기준으로 환산한다.</p>
+<p>이 조건이 감마를 맞출 옵션 수량 <span class="math-inline">\(y\)</span>를 정한다. 이제 옵션을 더한 뒤 남은 델타를 주식으로 메운다. 조건 <span class="math-inline">\(-\Delta_1+x+y\Delta_2=0\)</span>을 풀면 <span class="math-inline">\(x=\Delta_1-y\Delta_2\)</span>다. 헤지용 옵션의 감마가 <span class="math-inline">\(\Gamma_2=0\)</span>이면 첫 단계를 수행할 수 없다. 두 옵션의 계약 단위가 다르면 수량에 승수를 반영한 뒤 맞춘다.</p>
 </div></div></section><section class="slide" id="s12" data-slide="12"><div class="slide-heading"><span class="slide-index">12 / 12</span><h2>델타–감마 헤지 뒤의 위험</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/12/12.webp" data-zoom-label="12장 슬라이드 12: 델타–감마 헤지 뒤의 위험" aria-label="슬라이드 12 이미지 확대"><img src="../assets/slides/12/12.webp" alt="12장 슬라이드 12: 델타–감마 헤지 뒤의 위험" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 12</figcaption></figure><div class="explanation"><p>앞 절의 수량을 맞추면 현재 주가에서 <span class="math-inline">\((\Delta S)\)</span>항과 <span class="math-inline">\((\Delta S)^2\)</span>항이 모두 0이 된다. 목표 옵션을 매수한 경우에는 매도할 때 구한 두 헤지 수량의 부호를 바꾼다. 한편 헤지에 쓴 두 번째 옵션도 시간과 변동성에 민감하다. 주가가 그대로여도 잔존만기나 내재변동성이 바뀌면 포트폴리오 손익이 생긴다.</p>
 </div></div></section><section class="slide" id="s13" data-slide="13"><div class="slide-heading"><span class="slide-index">12 / 13</span><h2>표의 헤지 수량과 실제 오차</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/12/13.webp" data-zoom-label="12장 슬라이드 13: 표의 헤지 수량과 실제 오차" aria-label="슬라이드 13 이미지 확대"><img src="../assets/slides/12/13.webp" alt="12장 슬라이드 13: 표의 헤지 수량과 실제 오차" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 13</figcaption></figure><div class="explanation"><p>목표 콜과 헤지 콜의 감마가 각각 약 0.044와 0.045다. 목표 콜을 하나 팔았다면 헤지 콜을 <span class="math-inline">\(y\approx0.044/0.045\approx0.98\)</span>개 사서 곡률을 맞춘다. 그러면 목표 콜의 델타 0.549 중에서 헤지 콜이 약 <span class="math-inline">\(0.98(0.437)\)</span>을 메우므로 주식은 나머지 약 0.12주만 산다. 표에는 반올림 전 입력을 사용한 약 0.983개와 0.119주가 표시된다.</p>
-<p>5월 11일 목표 콜의 실제 상승폭은 0.950이었다. 델타만 맞춘 예측은 약 1.212, 감마까지 맞춘 예측은 약 0.970이므로 실제 값과의 차이는 각각 약 <span class="math-inline">\(-0.262\)</span>와 <span class="math-inline">\(-0.020\)</span>이다. 이 날에는 곡률을 반영한 조합이 더 가까웠다. <a href="#s16">내재변동성이 달라지는 날</a>에는 그 효과가 별도로 남는다.</p>
+<p>5월 11일 목표 콜의 가격은 실제로 0.950 올랐다. 두 방법의 오차는 실제 변화에서 예측 변화를 빼 구한다.</p>
+<table>
+<thead>
+<tr>
+<th>헤지</th>
+<th align="right">예측 변화</th>
+<th align="right">실제 변화와의 차이</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>델타</td>
+<td align="right">1.212</td>
+<td align="right">−0.262</td>
+</tr>
+<tr>
+<td>델타–감마</td>
+<td align="right">0.970</td>
+<td align="right">−0.020</td>
+</tr>
+</tbody></table>
+<p>이날은 감마까지 맞춘 조합이 실제 변화에 더 가까웠다. <a href="#s16">두 옵션의 내재변동성이 다르게 바뀔 때</a>는 그 손익이 따로 남는다.</p>
 </div></div></section><section class="slide" id="s14" data-slide="14"><div class="slide-heading"><span class="slide-index">12 / 14</span><h2>서로 다른 두 옵션의 델타·감마</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/12/14.webp" data-zoom-label="12장 슬라이드 14: 서로 다른 두 옵션의 델타·감마" aria-label="슬라이드 14 이미지 확대"><img src="../assets/slides/12/14.webp" alt="12장 슬라이드 14: 서로 다른 두 옵션의 델타·감마" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 14</figcaption></figure><div class="explanation"><p>행사가 102.5와 105인 두 콜은 같은 주가에 반응해도 델타와 감마가 다르다. 행사가 변화는 <span class="math-inline">\(d_1\)</span>을 바꾸고, 이는 델타의 <span class="math-inline">\(\Phi(d_1)\)</span>와 감마의 <span class="math-inline">\(\phi(d_1)\)</span>에 서로 다르게 반영된다. 그래프의 두 민감도는 <strong>각각 대응하는 세로축</strong>에서 읽는다. 두 옵션의 내재변동성도 서로 다른 경로를 보이므로 <a href="#s16">델타와 감마를 맞춘 뒤에도 변동성 손익</a>이 남을 수 있다.</p>
 </div></div></section><section class="slide" id="s15" data-slide="15"><div class="slide-heading"><span class="slide-index">12 / 15</span><h2>두 헤지의 하루 손익 비교</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/12/15.webp" data-zoom-label="12장 슬라이드 15: 두 헤지의 하루 손익 비교" aria-label="슬라이드 15 이미지 확대"><img src="../assets/slides/12/15.webp" alt="12장 슬라이드 15: 두 헤지의 하루 손익 비교" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 15</figcaption></figure><div class="explanation"><p>두 헤지 모두 전날 정한 수량으로 다음 날의 가치 변화를 계산한다. 목표 옵션의 가격 변화에서 헤지 조합의 변화분을 빼면 일별 오차다. 이틀의 오차가 각각 <span class="math-inline">\(+0.2\)</span>와 <span class="math-inline">\(-0.2\)</span>라면 누적오차는 0이지만, 하루씩 보면 모두 0.2만큼 어긋났다. 그래서 오차가 한쪽으로 누적되는지와 매일 얼마나 어긋나는지를 함께 본다.</p>
 </div></div></section><section class="slide" id="s16" data-slide="16"><div class="slide-heading"><span class="slide-index">12 / 16</span><h2>왜 오차가 다시 커질 수 있는가</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/12/16.webp" data-zoom-label="12장 슬라이드 16: 왜 오차가 다시 커질 수 있는가" aria-label="슬라이드 16 이미지 확대"><img src="../assets/slides/12/16.webp" alt="12장 슬라이드 16: 왜 오차가 다시 커질 수 있는가" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 16</figcaption></figure><div class="explanation"><p>목표 옵션 하나를 팔고 다른 옵션을 <span class="math-inline">\(y\)</span>개 사서 감마를 맞췄다고 하자. 내재변동성 변화의 1차 손익은 <span class="math-inline">\(-\mathcal V_1\Delta\sigma_1+y\mathcal V_2\Delta\sigma_2\)</span>다. 두 옵션의 베가가 다르거나 행사가마다 내재변동성이 다른 폭으로 움직이면 이 합계가 남는다. 한편 주가가 크게 움직인 날에는 델타와 감마도 바뀌어, 전날의 민감도로 계산한 근사가 실제 손익에서 멀어질 수 있다.</p>
@@ -55,7 +98,11 @@ S=K e^{-(r+3\sigma^2/2)\tau}.\]</div>
 \Theta_p&amp;=-\frac{S\sigma\phi(d_1)}{2\sqrt\tau}
 +rKe^{-r\tau}\Phi(-d_2).
 \end{aligned}\]</div>
-<p><span class="math-inline">\(\sigma&gt;0\)</span>, <span class="math-inline">\(\tau&gt;0\)</span>에서 첫 항은 음수다. 남은 시간이 줄면 큰 가격변화에 따른 옵션의 볼록성 혜택도 줄어든다. <span class="math-inline">\(r\geq0\)</span>이면 콜의 금리항도 0 이하라 세타가 음수다. 풋은 행사가를 받을 시점이 가까워지는 효과가 양의 금리항으로 나타나므로 전체 부호가 달라질 수 있다. 세타의 ‘하루 값’을 보려면 연 단위 미분값을 거래일 또는 달력일 기준으로 나누되 <strong>사용한 시간 단위</strong>를 표시한다.</p>
+<ul>
+<li><strong>두 옵션의 공통 항.</strong> 잔존만기 <span class="math-inline">\(\tau&gt;0\)</span>와 변동성 <span class="math-inline">\(\sigma&gt;0\)</span>에서는 첫 항이 음수다. 시간이 흐르면 큰 주가 변화 덕분에 얻을 수 있는 볼록성의 가치가 줄어드는 효과다.</li>
+<li><strong>콜과 풋의 금리항.</strong> <span class="math-inline">\(r\geq0\)</span>이면 콜은 내야 할 행사가의 지급일이 다가와 세타가 음수다. 풋은 받을 돈의 지급일이 다가와 금리항이 양수일 수 있다. 그래서 앞의 음수 항보다 금리항이 크면 풋의 세타는 양수다.</li>
+</ul>
+<p>하루의 시간 효과를 근사할 때는 해당 기간을 모형과 같은 연 단위로 바꿔 <span class="math-inline">\(\Theta\Delta t\)</span>를 계산한다.</p>
 </div></div></section><section class="slide" id="s18" data-slide="18"><div class="slide-heading"><span class="slide-index">12 / 18</span><h2>세타–감마 관계의 정확한 조건</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/12/18.webp" data-zoom-label="12장 슬라이드 18: 세타–감마 관계의 정확한 조건" aria-label="슬라이드 18 이미지 확대"><img src="../assets/slides/12/18.webp" alt="12장 슬라이드 18: 세타–감마 관계의 정확한 조건" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 18</figcaption></figure><div class="explanation"><p>무배당, 거래비용 없는 Black–Scholes 모형에서 옵션 하나를 사고 주식 <span class="math-inline">\(\Delta\)</span>주를 공매도하자. 포트폴리오 가치 <span class="math-inline">\(\Pi=V-\Delta S\)</span>의 순간 델타는 0이다. 옵션가격 PDE에서 <span class="math-inline">\(rS\Delta\)</span>를 우변으로 옮기면</p>
 <div class="equation">\[\Theta+\tfrac12\sigma^2S^2\Gamma=r\Pi.\]</div>
 <p>짧은 구간에서 모형이 예상하는 주가의 제곱변화는 약 <span class="math-inline">\(\sigma^2S^2\Delta t\)</span>다. 감마에서 생기는 이 기대손익에 세타 효과를 더한 값이, 같은 순자금을 운용하거나 빌릴 때의 이자 <span class="math-inline">\(r\Pi\Delta t\)</span>와 같다.</p>
@@ -78,7 +125,7 @@ K=S e^{(r+\sigma^2/2)\tau}.\]</div>
 <p>첫 식에서 <span class="math-inline">\(r\Pi\Delta t\)</span>를 빼고 둘째 식을 대입하면 자금조달 효과를 제외한 잔여손익은</p>
 <div class="equation">\[\Delta\Pi-r\Pi\Delta t\approx
 \tfrac12\Gamma_\Pi\big[(\Delta S)^2-\sigma_{\mathrm{model}}^2S^2\Delta t\big].\]</div>
-<p>매도한 옵션의 감마로 인해 <span class="math-inline">\(\Gamma_\Pi&lt;0\)</span>이다. 따라서 실제 주가의 제곱변화가 모형이 그 시간 동안 예상한 값보다 크면 이자를 제외한 손익이 음수다. 주가가 조금만 움직였다면 시간가치가 줄어드는 이익이 감마 손실을 웃돌 수 있다. 델타를 자주 조정하고 거래비용·점프·변동성 변화를 생략한 비교다.</p>
+<p>Short straddle은 <span class="math-inline">\(\Gamma_\Pi&lt;0\)</span>이므로, 하루의 주가 움직임이 모형의 기준 폭 <span class="math-inline">\(\sigma_{\mathrm{model}}S\sqrt{\Delta t}\)</span>보다 크면 이자를 제외한 손익이 음수다. 예를 들어 기준 폭이 2인데 주가가 3만큼 움직였다면 대괄호는 <span class="math-inline">\(3^2-2^2=5\)</span>로 양수이고, 음의 감마를 곱하면 손실이 된다. 움직임이 작으면 반대 방향의 손익이 나타난다. 델타를 자주 조정하고 거래비용·점프·변동성 변화를 생략한 근사다.</p>
 </div></div></section><section class="slide" id="s23" data-slide="23"><div class="slide-heading"><span class="slide-index">12 / 23</span><h2>베가는 변동성 입력에 대한 민감도</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/12/23.webp" data-zoom-label="12장 슬라이드 23: 베가는 변동성 입력에 대한 민감도" aria-label="슬라이드 23 이미지 확대"><img src="../assets/slides/12/23.webp" alt="12장 슬라이드 23: 베가는 변동성 입력에 대한 민감도" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 23</figcaption></figure><div class="explanation"><p>콜가격 <span class="math-inline">\(c=S\Phi(d_1)-Ke^{-r\tau}\Phi(d_2)\)</span>에서 <span class="math-inline">\(S,K,r,\tau\)</span>를 고정하고 <span class="math-inline">\(\sigma\)</span>만 바꾼다. <a href="11.html#s13">콜 델타에서 유도한 밀도 항등식</a> <span class="math-inline">\(S\phi(d_1)=Ke^{-r\tau}\phi(d_2)\)</span>와 <span class="math-inline">\(d_1-d_2=\sigma\sqrt\tau\)</span>를 쓰면</p>
 <div class="equation">\[\begin{aligned}
 \frac{\partial c}{\partial\sigma}
