@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { marked } from 'marked';
 import { readFinalPrep, renderFinalPrep } from './final-prep.mjs';
 
@@ -89,8 +90,11 @@ const diagramMap = {
 };
 const navCards = current => chapters.map(c => `<a class="chapter-link ${current===c.id?'is-current':''}" href="${current?'../':''}lecture/${c.id}.html"><span class="chapter-num">${c.id}</span><span><strong>${esc(c.title)}</strong><small>${esc(c.short)}</small></span><span class="chapter-count">${c.count}</span></a>`).join('');
 const mathjax = `<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>`;
+function assetHref(file, prefix = '') {
+  return prefix + 'assets/' + file + '?v=' + assetVersions.get(file);
+}
 function shell(title, body, {prefix='', isFinal=false}={}) {
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${courseTitle} — 슬라이드별 한국어 학습 가이드"><title>${esc(title)} · ${esc(courseTitle)}</title><link rel="stylesheet" href="${prefix}assets/site.css">${mathjax}</head><body data-prefix="${prefix}"><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><a class="brand" href="${prefix}index.html"><span class="brand-mark">∂</span><span class="brand-title">${esc(courseTitle)}</span></a><nav class="header-actions" aria-label="학습 메뉴"><a href="${prefix}final.html" class="final-nav"${isFinal?' aria-current="page"':''}>기말 대비</a><button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></nav></header>${body}<dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">강의 내용과 기말 대비 문제를 검색합니다. Esc로 닫기</p></div></dialog><script src="${prefix}assets/search-index.js"></script><script src="${prefix}assets/site.js"></script>${isFinal?'<script src="assets/final-prep.js"></script>':''}</body></html>`;
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${courseTitle} — 슬라이드별 한국어 학습 가이드"><title>${esc(title)} · ${esc(courseTitle)}</title><link rel="stylesheet" href="${assetHref('site.css',prefix)}">${mathjax}</head><body data-prefix="${prefix}"><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><a class="brand" href="${prefix}index.html"><span class="brand-mark">∂</span><span class="brand-title">${esc(courseTitle)}</span></a><nav class="header-actions" aria-label="학습 메뉴"><a href="${prefix}final.html" class="final-nav"${isFinal?' aria-current="page"':''}>기말 대비</a><button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></nav></header>${body}<dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">강의 내용과 기말 대비 문제를 검색합니다. Esc로 닫기</p></div></dialog><script src="${assetHref('search-index.js',prefix)}"></script><script src="${assetHref('site.js',prefix)}"></script>${isFinal?`<script src="${assetHref('final-prep.js')}"></script>`:''}</body></html>`;
 }
 
 function writeIndex() {
@@ -115,10 +119,7 @@ function writeLecture(chapter,index) {
 
 fs.mkdirSync(path.join(docs,'lecture'),{recursive:true});
 fs.mkdirSync(path.join(docs,'assets'),{recursive:true});
-writeIndex();
-chapters.forEach(writeLecture);
 const finalQuestions = readFinalPrep(root, allSlideIds);
-fs.writeFileSync(path.join(docs,'final.html'),shell('기말고사 대비',renderFinalPrep(finalQuestions,htmlWithMath,esc),{isFinal:true}));
 const searchText = markdown => markdown.replace(/\[([^\]\n]+)\]\([^\s)]+\)/g,'$1')
   .replace(/<[^>]+>|\$\$?/g,' ').replace(/[*_`#|\\]/g,' ').replace(/\s+/g,' ');
 const search=chapters.flatMap(c=>c.slides.map(s=>({
@@ -130,4 +131,11 @@ const finalSearch=finalQuestions.map(q=>({
   title:q.title, href:`final.html#question-${q.id}`, text:searchText(q.prompt),
 }));
 fs.writeFileSync(path.join(docs,'assets','search-index.js'),`window.GUIDE_SEARCH=${JSON.stringify([...search,...finalSearch])};\n`);
+const assetVersions = new Map(['site.css', 'site.js', 'search-index.js', 'final-prep.js'].map(file => {
+  const hash = createHash('sha256').update(fs.readFileSync(path.join(docs,'assets',file))).digest('hex');
+  return [file, hash.slice(0,12)];
+}));
+writeIndex();
+chapters.forEach(writeLecture);
+fs.writeFileSync(path.join(docs,'final.html'),shell('기말고사 대비',renderFinalPrep(finalQuestions,htmlWithMath,esc),{isFinal:true}));
 console.log(`Built ${chapters.length} lectures, ${search.length} slide sections and ${finalQuestions.length} final practice questions`);
