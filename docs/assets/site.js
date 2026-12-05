@@ -11,7 +11,11 @@ function renderSearch(query){
   if(!q){searchResults.innerHTML='<p>찾고 싶은 개념이나 사례를 입력하세요.</p>';return}
   const words=q.split(/\s+/).filter(Boolean);
   const found=(window.GUIDE_SEARCH||[]).filter(x=>words.every(w=>`${x.title} ${x.chapterTitle} ${x.text}`.toLocaleLowerCase('ko').includes(w))).slice(0,14);
-  searchResults.innerHTML=found.length?found.map(x=>`<a href="${prefix}lecture/${x.chapter}.html#s${x.slide}"><small>${x.chapter}장 · 슬라이드 ${x.slide}</small><strong>${escapeHtml(x.title)}</strong><span>${escapeHtml(searchSnippet(x.text,words))}</span></a>`).join(''):'<p>일치하는 슬라이드가 없습니다.</p>';
+  searchResults.innerHTML=found.length?found.map(x=>{
+    const href=x.href||`lecture/${x.chapter}.html#s${x.slide}`;
+    const label=x.href?x.chapterTitle:`${x.chapter}장 · 슬라이드 ${x.slide}`;
+    return `<a href="${prefix}${escapeHtml(href)}"><small>${escapeHtml(label)}</small><strong>${escapeHtml(x.title)}</strong><span>${escapeHtml(searchSnippet(x.text,words))}</span></a>`;
+  }).join(''):'<p>일치하는 강의나 문제가 없습니다.</p>';
 }
 function searchSnippet(source,words){
   const lower=source.toLocaleLowerCase('ko');
@@ -23,6 +27,7 @@ function searchSnippet(source,words){
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 searchInput.addEventListener('input',()=>renderSearch(searchInput.value));
 searchDialog.addEventListener('click',e=>{if(e.target===searchDialog)searchDialog.close()});
+searchResults.addEventListener('click',e=>{if(e.target.closest('a'))searchDialog.close()});
 
 const slideDialog=document.getElementById('slide-dialog');
 document.querySelectorAll('[data-zoom-src]').forEach(button=>button.addEventListener('click',()=>{

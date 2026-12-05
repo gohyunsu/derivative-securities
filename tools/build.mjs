@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
+import { readFinalPrep, renderFinalPrep } from './final-prep.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const docs = path.join(root, 'docs');
@@ -88,13 +89,13 @@ const diagramMap = {
 };
 const navCards = current => chapters.map(c => `<a class="chapter-link ${current===c.id?'is-current':''}" href="${current?'../':''}lecture/${c.id}.html"><span class="chapter-num">${c.id}</span><span><strong>${esc(c.title)}</strong><small>${esc(c.short)}</small></span><span class="chapter-count">${c.count}</span></a>`).join('');
 const mathjax = `<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>`;
-function shell(title, body, {prefix='', current=''}={}) {
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${courseTitle} — 슬라이드별 한국어 학습 가이드"><title>${esc(title)} · ${esc(courseTitle)}</title><link rel="stylesheet" href="${prefix}assets/site.css">${mathjax}</head><body data-prefix="${prefix}"><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><a class="brand" href="${prefix}index.html"><span class="brand-mark">∂</span><span class="brand-title">${esc(courseTitle)}</span></a><button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></header>${body}<dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">슬라이드 제목과 설명을 함께 검색합니다. Esc로 닫기</p></div></dialog><script src="${prefix}assets/search-index.js"></script><script src="${prefix}assets/site.js"></script></body></html>`;
+function shell(title, body, {prefix='', isFinal=false}={}) {
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${courseTitle} — 슬라이드별 한국어 학습 가이드"><title>${esc(title)} · ${esc(courseTitle)}</title><link rel="stylesheet" href="${prefix}assets/site.css">${mathjax}</head><body data-prefix="${prefix}"><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><a class="brand" href="${prefix}index.html"><span class="brand-mark">∂</span><span class="brand-title">${esc(courseTitle)}</span></a><nav class="header-actions" aria-label="학습 메뉴"><a href="${prefix}final.html" class="final-nav"${isFinal?' aria-current="page"':''}>기말 대비</a><button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></nav></header>${body}<dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">강의 내용과 기말 대비 문제를 검색합니다. Esc로 닫기</p></div></dialog><script src="${prefix}assets/search-index.js"></script><script src="${prefix}assets/site.js"></script>${isFinal?'<script src="assets/final-prep.js"></script>':''}</body></html>`;
 }
 
 function writeIndex() {
   const cards=chapters.map(c=>`<a class="overview-card card-${c.color}" href="lecture/${c.id}.html"><div class="overview-card-top"><span>${c.id}</span><span>${c.count}개 슬라이드</span></div><h3>${esc(c.title)}</h3><p>${esc(c.short)}</p><div class="card-arrow">학습하기 <span>↗</span></div></a>`).join('');
-const body=`<main class="home-main"><section class="home-hero"><div class="eyebrow">${esc(courseTitle)}</div><h1>현금흐름에서<br><em>헤지와 옵션가격</em>까지</h1><p>달러 비용을 미리 고정하려면 어떤 계약을 맺어야 할까? 선도·선물의 지급액과 가격에서 출발해 옵션이 위험을 어떻게 바꾸고, 그 선택권에 왜 가격이 붙는지 살펴봅니다.</p><div class="hero-actions"><a class="primary-button" href="lecture/01.html">처음부터 읽기 <span>→</span></a><span>${chapters.length}개 장 · ${chapters.reduce((n,c)=>n+c.count,0)}개 슬라이드</span></div><div class="hero-formula" aria-label="선도계약의 만기 손익">\\[\\Pi_T=Q(S_T-K)\\]</div></section><section class="learning-path"><h2>강의 목차</h2><div class="path-line"><span>위험 이전</span><b>→</b><span>계약과 결제</span><b>→</b><span>무차익 가격</span><b>→</b><span>헤지 수량</span><b>→</b><span>옵션 복제</span></div><div class="overview-grid">${cards}</div></section><section class="home-note"><h2>읽는 방법</h2><p>슬라이드와 설명을 함께 읽으며 누가 언제 얼마를 주고받는지 먼저 확인해 보세요. 그림은 눌러서 확대할 수 있고, 검색으로 다른 장의 관련 개념을 찾아갈 수 있습니다.</p></section><footer class="site-footer">${courseTitle}</footer></main>`;
+const body=`<main class="home-main"><section class="home-hero"><div class="eyebrow">${esc(courseTitle)}</div><h1>현금흐름에서<br><em>헤지와 옵션가격</em>까지</h1><p>달러 비용을 미리 고정하려면 어떤 계약을 맺어야 할까? 선도·선물의 지급액과 가격에서 출발해 옵션이 위험을 어떻게 바꾸고, 그 선택권에 왜 가격이 붙는지 살펴봅니다.</p><div class="hero-actions"><a class="primary-button" href="lecture/01.html">처음부터 읽기 <span>→</span></a><a class="final-home-link" href="final.html">기말고사 대비</a><span>${chapters.length}개 장 · ${chapters.reduce((n,c)=>n+c.count,0)}개 슬라이드</span></div><div class="hero-formula" aria-label="선도계약의 만기 손익">\\[\\Pi_T=Q(S_T-K)\\]</div></section><section class="learning-path"><h2>강의 목차</h2><div class="path-line"><span>위험 이전</span><b>→</b><span>계약과 결제</span><b>→</b><span>무차익 가격</span><b>→</b><span>헤지 수량</span><b>→</b><span>옵션 복제</span></div><div class="overview-grid">${cards}</div></section><section class="home-note"><h2>읽는 방법</h2><p>슬라이드와 설명을 함께 읽으며 누가 언제 얼마를 주고받는지 먼저 확인해 보세요. 그림은 눌러서 확대할 수 있고, 검색으로 다른 장의 관련 개념을 찾아갈 수 있습니다.</p></section><footer class="site-footer">${courseTitle}</footer></main>`;
   fs.writeFileSync(path.join(docs,'index.html'),shell('전체 목차',body));
 }
 function writeLecture(chapter,index) {
@@ -109,17 +110,24 @@ function writeLecture(chapter,index) {
   const pager=`<nav class="chapter-pager" aria-label="이전·다음 장">${previous?`<a href="${previous.id}.html"><small>이전 장</small><strong>← ${esc(previous.title)}</strong></a>`:'<span></span>'}${next?`<a href="${next.id}.html"><small>다음 장</small><strong>${esc(next.title)} →</strong></a>`:'<span></span>'}</nav>`;
   const flow=`<div class="chapter-flow" aria-label="개념 흐름"><span>개념 흐름</span><ol>${chapter.flow.map(step=>`<li>${esc(step)}</li>`).join('')}</ol></div>`;
   const main=`<div class="layout">${sidebar}<main class="lecture-main"><section class="lecture-hero"><div class="eyebrow">${chapter.id}장 · ${chapter.count}개 슬라이드</div><h1>${esc(chapter.title)}</h1><div class="lecture-intro">${htmlWithMath(chapter.intro)}</div>${flow}<div class="lecture-start"><a href="#s01">첫 슬라이드로 내려가기 ↓</a><span>${index+1} / ${chapters.length}</span></div></section>${sections}${pager}<footer class="site-footer">${courseTitle}</footer></main></div>`;
-  fs.writeFileSync(path.join(docs,'lecture',`${chapter.id}.html`),shell(chapter.title,main,{prefix:'../',current:chapter.id}));
+  fs.writeFileSync(path.join(docs,'lecture',`${chapter.id}.html`),shell(chapter.title,main,{prefix:'../'}));
 }
 
 fs.mkdirSync(path.join(docs,'lecture'),{recursive:true});
 fs.mkdirSync(path.join(docs,'assets'),{recursive:true});
 writeIndex();
 chapters.forEach(writeLecture);
+const finalQuestions = readFinalPrep(root, allSlideIds);
+fs.writeFileSync(path.join(docs,'final.html'),shell('기말고사 대비',renderFinalPrep(finalQuestions,htmlWithMath,esc),{isFinal:true}));
+const searchText = markdown => markdown.replace(/\[([^\]\n]+)\]\([^\s)]+\)/g,'$1')
+  .replace(/<[^>]+>|\$\$?/g,' ').replace(/[*_`#|\\]/g,' ').replace(/\s+/g,' ');
 const search=chapters.flatMap(c=>c.slides.map(s=>({
   chapter:c.id, chapterTitle:c.title, slide:s.number, title:s.title,
-  text:s.markdown.replace(/\[([^\]\n]+)\]\([^\s)]+\)/g,'$1')
-    .replace(/<[^>]+>|\$\$?/g,' ').replace(/[*_`#|\\]/g,' ').replace(/\s+/g,' '),
+  text:searchText(s.markdown),
 })));
-fs.writeFileSync(path.join(docs,'assets','search-index.js'),`window.GUIDE_SEARCH=${JSON.stringify(search)};\n`);
-console.log(`Built site with ${chapters.length} lecture pages and ${search.length} slide sections`);
+const finalSearch=finalQuestions.map(q=>({
+  chapterTitle:`기말고사 대비 ${q.type} ${q.topic}${q.assignment?' 과제 응용':''}`,
+  title:q.title, href:`final.html#question-${q.id}`, text:searchText(q.prompt),
+}));
+fs.writeFileSync(path.join(docs,'assets','search-index.js'),`window.GUIDE_SEARCH=${JSON.stringify([...search,...finalSearch])};\n`);
+console.log(`Built ${chapters.length} lectures, ${search.length} slide sections and ${finalQuestions.length} final practice questions`);

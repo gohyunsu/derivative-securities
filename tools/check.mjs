@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { readFinalPrep } from './final-prep.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const chapters = [
@@ -67,6 +68,36 @@ for (const [file, expected] of chapters) {
   total += expected;
 }
 const publicRoot = path.join(root, 'docs');
+const finalQuestions = readFinalPrep(root, new Set(expectedClarifications));
+const finalHtml = fs.readFileSync(path.join(publicRoot, 'final.html'), 'utf8');
+const searchScript = fs.readFileSync(path.join(publicRoot, 'assets', 'search-index.js'), 'utf8').trim();
+const searchItems = JSON.parse(searchScript.slice('window.GUIDE_SEARCH='.length, -1));
+const practiceSearch = new Map(searchItems.filter(item => item.href).map(item => [item.href, item.title]));
+const renderedQuestions = [...finalHtml.matchAll(/<article class="prep-question" id="question-([ap]\d{2})"[\s\S]*?<\/article>/g)];
+if (renderedQuestions.length !== finalQuestions.length || practiceSearch.size !== finalQuestions.length) {
+  throw new Error('Practice questions are missing from the final page or search');
+}
+for (const [index, question] of finalQuestions.entries()) {
+  const [article, id] = renderedQuestions[index];
+  if (id !== question.id || practiceSearch.get('final.html#question-' + id) !== question.title ||
+      !article.includes('<details class="prep-solution">') ||
+      (question.type === '정오형' && !article.includes('data-answer="' + question.answer + '"'))) {
+    throw new Error('Incorrect final practice markup for ' + question.id);
+  }
+  for (const related of question.related) {
+    const [chapter, slide] = related.split('-');
+    if (!article.includes('href="lecture/' + chapter + '.html#s' + slide + '"')) {
+      throw new Error('Missing final practice link for ' + question.id + ': ' + related);
+    }
+  }
+}
+for (const key of ['A', 'B']) {
+  const types = new Set(finalQuestions.filter(question => question.mock === key).map(question => question.type));
+  if (!['계산형', '정오형', '서술형'].every(type => types.has(type))) {
+    throw new Error('Mock exam ' + key + ' is missing a practice format');
+  }
+}
+console.log('Verified ' + finalQuestions.length + ' final practice questions, search entries, and lecture links.');
 function walk(dir) {
   return fs.readdirSync(dir, {withFileTypes: true}).flatMap(d => {
     const entry = path.join(dir, d.name);

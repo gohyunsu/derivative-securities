@@ -1,0 +1,809 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="주식, 채권, 파생금융상품 3: 실증 — 슬라이드별 한국어 학습 가이드"><title>기말고사 대비 · 주식, 채권, 파생금융상품 3: 실증</title><link rel="stylesheet" href="assets/site.css"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body data-prefix=""><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">∂</span><span class="brand-title">주식, 채권, 파생금융상품 3: 실증</span></a><nav class="header-actions" aria-label="학습 메뉴"><a href="final.html" class="final-nav" aria-current="page">기말 대비</a><button type="button" class="search-trigger" data-search-trigger aria-label="전체 검색 열기"><span>⌕</span> 검색 <kbd>/</kbd></button></nav></header><main class="prep-main">
+    <header class="prep-hero">
+      <div><a class="prep-back" href="index.html">강의 목차</a><h1>기말고사 대비</h1>
+        <p>선물 정산, 옵션 가격, 헤지 수량을 직접 계산하고 그 결과가 어떤 거래로 이어지는지 설명해 보세요.</p>
+        <a class="primary-button" href="#practice">문제 풀기</a>
+      </div>
+      <nav class="prep-start" aria-label="연습 묶음">
+        <a href="#practice" data-prep-set="assignment"><strong>중간고사 대체 과제 응용</strong><span>11문제 · 선물·헤지·차익거래</span></a><a href="#practice" data-prep-set="A"><strong>모의고사 A</strong><span>9문제 · 권장 60분</span></a><a href="#practice" data-prep-set="B"><strong>모의고사 B</strong><span>9문제 · 권장 60분</span></a>
+      </nav>
+    </header>
+    <section class="prep-patterns" aria-labelledby="patterns-heading">
+      <h2 id="patterns-heading">기출과 과제에서 연습할 세 가지</h2>
+      <dl>
+        <div><dt>현금흐름을 날짜별로 적기</dt><dd>과제와 2023년 기말 유형을 바탕으로 정산일과 보관비 지급일을 표시한다. 반대 포지션을 더했을 때 언제 얼마가 남는지 확인한다.</dd></div>
+        <div><dt>상태별 지급액에서 가격 구하기</dt><dd>2023년의 현금배당·조기행사와 2024년의 정책 사건을 연습한다. 각 상태에서 행사할지 먼저 판단하고 지급액을 위험중립 확률로 가중한다.</dd></div>
+        <div><dt>델타를 거래 수량으로 바꾸기</dt><dd>두 해 모두 델타와 감마를 다뤘다. 델타가 0이 되게 행사가나 주식 수량을 정하고, 수량을 다시 맞출 때 차입·예금 잔액도 계산한다.</dd></div>
+      </dl>
+    </section>
+    <section id="practice" aria-labelledby="practice-heading">
+      <div class="prep-bank-heading"><h2 id="practice-heading" tabindex="-1">연습 문제</h2><p data-prep-count role="status">41문제</p></div>
+      <form class="prep-controls" data-prep-controls hidden>
+        <label>연습 묶음<select name="set"><option value="all">전체 문제</option><option value="assignment">과제 응용</option><option value="A">모의고사 A</option><option value="B">모의고사 B</option></select></label>
+        <label>문제 유형<select name="type"><option value="all">모든 유형</option><option>계산형</option><option>정오형</option><option>서술형</option><option>선택형</option></select></label>
+        <label>주제<select name="topic"><option value="all">모든 주제</option><option>선도·선물과 헤지</option><option>옵션 전략과 무차익</option><option>이항모형과 행사</option><option>Black–Scholes와 Greeks</option></select></label>
+        <label class="prep-review-filter"><input type="checkbox" name="review"> 표시한 문제만</label>
+      </form>
+      <p class="prep-mock-note" data-prep-mock-note hidden>60분을 기준으로 끝까지 풀고 채점하세요. 정오형에도 근거를 한 문장 쓰고, 계산형에는 부호와 단위를 남겨 보세요.</p>
+      <div class="prep-questions"><article class="prep-question" id="question-a01" data-question="a01" data-type="계산형" data-topic="선도·선물과 헤지" data-assignment="true" data-mock="A">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><strong>과제 응용</strong><span aria-hidden="true">·</span><span>계산형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>증거금 부족과 인출 가능액</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>한 계약이 12,000파운드인 선물을 2계약 매수했다. 최초 가격은 1.25달러/파운드, 초기증거금은 계약당 4,500달러, 유지증거금은 계약당 3,400달러다. 잔고가 유지 기준보다 낮으면 초기 수준까지 채우고, 초기 수준을 넘는 잔고에서 인출할 수 있다. 증거금에는 이자가 붙지 않는다.</p>
+<ol>
+<li>최초 가격을 기준으로, 어느 가격부터 추가 납입이 필요한가? 1,500달러를 인출할 수 있는 최소 가격도 구하라.</li>
+<li>처음 이틀의 정산가격이 1.17, 1.14라면 각 날의 정산 직후 잔고와 추가 납입액을 구하라.</li>
+</ol>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>두 계약의 총수량은 24,000파운드이고 초기·유지 기준은 각각 9,000달러와 6,800달러다. 추가 납입이나 인출 전에는</p>
+<div class="equation">\[B(F)=9{,}000+24{,}000(F-1.25).\]</div>
+<p><span class="math-inline">\(B(F)&lt;6{,}800\)</span>이면 납입하므로 임계가격은 <span class="math-inline">\(F&lt;1.25-2{,}200/24{,}000\approx1.15833\)</span>이다. 정확히 임계가격에 있으면 유지 기준과 같아 납입하지 않는다. 인출 후에도 9,000달러가 남으려면 <span class="math-inline">\(B(F)\ge10{,}500\)</span>이어야 하므로 최저 인출 가능 가격은 <strong>1.3125달러</strong>다.</p>
+<table>
+<thead>
+<tr>
+<th>정산일</th>
+<th align="right">가격 변화</th>
+<th align="right">그날 손익</th>
+<th align="right">정산 직후 잔고</th>
+<th align="right">추가 납입</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>첫째 날</td>
+<td align="right">−0.08</td>
+<td align="right">−1,920</td>
+<td align="right">7,080</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>둘째 날</td>
+<td align="right">−0.03</td>
+<td align="right">−720</td>
+<td align="right">6,360</td>
+<td align="right">2,640</td>
+</tr>
+</tbody></table>
+<p>둘째 날 잔고는 유지 기준보다 440달러 부족하지만, 납입 후에는 <strong>초기 기준 9,000달러</strong>까지 채운다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/04.html#s08">4장 8번</a><a href="lecture/04.html#s10">4장 10번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-a02" data-question="a02" data-type="계산형" data-topic="선도·선물과 헤지" data-assignment="true" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><strong>과제 응용</strong><span aria-hidden="true">·</span><span>계산형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>최소분산 헤지비율과 남는 위험</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>3개월 뒤 원자재를 팔 기업의 3개월 현물·선물 가격변화 표준편차는 각각 0.84와 1.05이고 상관계수는 0.70이다. 현물 1단위당 선물 매도를 <span class="math-inline">\(h\)</span>단위로 표시한다. <span class="math-inline">\(h^*\)</span>를 분산식에서 직접 유도하고, 미헤지 대비 남는 분산과 표준편차의 비율을 구하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>현물 매출과 선물 매도의 변화가 <span class="math-inline">\(\Delta S-h\Delta F\)</span>이므로</p>
+<div class="equation">\[V(h)=\sigma_S^2+h^2\sigma_F^2-2h\rho\sigma_S\sigma_F.\]</div>
+<p><span class="math-inline">\(V'(h)=2h\sigma_F^2-2\rho\sigma_S\sigma_F=0\)</span>이고 <span class="math-inline">\(V''(h)=2\sigma_F^2&gt;0\)</span>이다. 따라서 <span class="math-inline">\(h^*=0.70(0.84/1.05)=0.56\)</span>으로 현물 1단위당 선물 0.56단위를 <strong>매도</strong>한다. 대입하면 잔여분산은 <span class="math-inline">\(0.84^2(1-0.70^2)=0.359856\)</span>이다. 미헤지의 <strong>분산 51%</strong>, <strong>표준편차 약 71.4%</strong>가 남는다. 상관계수와 변동성은 헤지 기간과 같은 3개월 가격변화에서 구해야 한다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/03.html#s09">3장 9번</a><a href="lecture/06.html#s24">6장 24번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-a03" data-question="a03" data-type="서술형" data-topic="선도·선물과 헤지" data-assignment="true" data-mock="B">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><strong>과제 응용</strong><span aria-hidden="true">·</span><span>서술형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>양쪽 손익의 합이 0이어도 거래가 생기는 이유</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>생산자는 수확 뒤 판매가를, 가공업체는 원재료 구매가를 미리 정하고 싶다. 두 기업의 주문은 항상 같은 시점이나 같은 만기에 나오지 않는다. 파생계약의 손익을 매수와 매도에 걸쳐 합하면 0이라는 사실에서 투기 참가자의 역할을 판단할 수 있는가? 유동성 편익과 시장 위험을 하나씩 제시하고, 통제 수단을 연결하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>생산자의 매도 주문이 먼저 나왔을 때 다른 참가자가 매수하면 생산자는 원하는 시기에 가격위험을 넘길 수 있다. 매수자는 반대 주문을 찾을 때까지 가격이 움직일 위험을 부담한다. 양쪽의 계약손익이 상쇄되어도 기업이 비용과 매출을 예측하기 쉬워지는 편익은 남는다.</p>
+<p>레버리지가 크면 불리한 가격 움직임 뒤 추가 담보를 내지 못할 수 있다. 일일정산과 증거금은 미지급 손실의 누적을 줄이고, 거래 감시는 시장조작 위험을 낮추는 데 쓰인다. <strong>채점 기준</strong>은 거래가 가능해지는 경로, 위험을 실제로 부담하는 주체, 위험에 대응하는 제도를 각각 설명하는 것이다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/02.html#s08">2장 8번</a><a href="lecture/04.html#s05">4장 5번</a><a href="lecture/04.html#s07">4장 7번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-a04" data-question="a04" data-type="선택형" data-topic="선도·선물과 헤지" data-assignment="true" data-mock="A">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><strong>과제 응용</strong><span aria-hidden="true">·</span><span>선택형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>거래 종료일과 인도월 고르기</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>현물 구매일은 9월 18일이고, 그날 선물도 닫을 계획이다. 거래 가능한 계약의 마지막 거래일은 각각 9월물 9월 11일, 10월물 10월 15일, 12월물 12월 12일이다. 세 계약의 유동성이 충분할 때 보통의 출발점으로 가장 적절한 계약은 어느 것인가?</p>
+<ul>
+<li>A. 9월물</li>
+<li>B. 10월물</li>
+<li>C. 12월물</li>
+<li>D. 세 계약에 같은 수량을 나눠 매수</li>
+</ul>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>B. 10월물.</strong> 9월물은 현물 구매일 전에 거래가 끝난다. 10월물은 구매일까지 보유할 수 있는 가장 가까운 계약이다. 결제월 이름보다 <strong>실제로 반대매매할 수 있는 마지막 날짜</strong>를 먼저 확인한다. 현물 구매와 선물 만기가 일치하지 않으므로 종료일의 베이시스는 남는다. 10월물의 거래가 유난히 어렵거나 실제 구매 가격과 덜 움직인다면 12월물도 비교할 수 있다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/04.html#s12">4장 12번</a><a href="lecture/04.html#s26">4장 26번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-a05" data-question="a05" data-type="정오형" data-topic="선도·선물과 헤지" data-assignment="true" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><strong>과제 응용</strong><span aria-hidden="true">·</span><span>정오형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>베이시스가 강해질 때의 구매비</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>베이시스를 <span class="math-inline">\(b=S-F\)</span>로 정의한다. 원재료 구매를 앞두고 1 대 1로 선물을 매수했다. 종료 시 베이시스가 예상보다 0.5 높아지면 선물손익을 포함한 단위당 순구매비는 예상보다 0.5 낮아진다. 정오를 판단하고 판매 헤지와 비교하라. 이자는 생략한다.</p>
+</div><div class="prep-quiz" data-prep-quiz data-answer="X" hidden>
+      <button type="button" data-pick="O" aria-pressed="false" aria-label="옳다">O</button>
+      <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
+      <span class="prep-feedback" role="status"></span>
+    </div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>X.</strong> 매수 헤지의 순구매비는 <span class="math-inline">\(S_T-(F_T-F_0)=F_0+b_T\)</span>이다. <span class="math-inline">\(F_0\)</span>는 이미 고정했으므로 <span class="math-inline">\(b_T\)</span>가 0.5 높아지면 비용도 0.5 <strong>오른다</strong>. 판매 헤지의 순판매가는 <span class="math-inline">\(S_T+(F_0-F_T)=F_0+b_T\)</span>로 같은 모양이다. 판매자에게는 높은 값이 유리하고, 구매자에게는 높은 값이 불리하다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/03.html#s08">3장 8번</a><a href="lecture/05.html#s20">5장 20번</a><a href="lecture/06.html#s05">6장 5번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-a06" data-question="a06" data-type="계산형" data-topic="선도·선물과 헤지" data-assignment="true" data-mock="B">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><strong>과제 응용</strong><span aria-hidden="true">·</span><span>계산형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>헤지비율을 정수 계약으로 바꾸기</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>한 달 뒤 270,000파운드를 구매한다. 달러/파운드로 표시한 한 달 현물·선물 가격변화의 표준편차는 각각 0.90, 1.20이고 상관계수는 0.75다. 선물 1계약은 40,000파운드다. 필요한 거래 방향과 연속 수량을 구한 뒤, 3계약과 4계약의 파운드당 순구매비 변화 분산을 비교하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>가격이 오르면 구매비가 증가하므로 선물을 <strong>매수</strong>한다. 최적 비율은 <span class="math-inline">\(0.75(0.90/1.20)=0.5625\)</span>이고, 연속 계약 수는 <span class="math-inline">\(0.5625(270{,}000/40{,}000)=3.796875\)</span>다. 정수 계약 <span class="math-inline">\(n\)</span>개에 대해 실현 비율 <span class="math-inline">\(h_n=n(40{,}000/270{,}000)\)</span>을 다시 대입한다.</p>
+<div class="equation">\[V(h_n)=0.90^2+h_n^2(1.20)^2-2h_n(0.75)(0.90)(1.20).\]</div>
+<p>3계약은 <span class="math-inline">\(h_3\approx0.4444\)</span>와 <span class="math-inline">\(V\approx0.37444\)</span>, 4계약은 <span class="math-inline">\(h_4\approx0.5926\)</span>와 <span class="math-inline">\(V\approx0.35568\)</span>을 준다. 주어진 목표에서는 <strong>4계약 매수</strong>가 낫다. 수량 선택을 비교할 때는 실제 비용 전체의 분산을 써도 순서는 같다. 모든 후보에 같은 현물수량의 제곱을 곱하기 때문이다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/03.html#s09">3장 9번</a><a href="lecture/04.html#s16">4장 16번</a><a href="lecture/06.html#s24">6장 24번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-a07" data-question="a07" data-type="계산형" data-topic="선도·선물과 헤지" data-assignment="true" data-mock="A">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><strong>과제 응용</strong><span aria-hidden="true">·</span><span>계산형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>세 번의 선물 포지션으로 매출 헤지하기</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>장래에 원유 80,000배럴을 팔 회사가 1계약당 1,000배럴인 선물로 판매가격을 헤지한다. 처음 현물가격은 75달러, 판매일 현물가격은 64달러다. 각 선물은 아래 가격에서 매도한 뒤 반대매매한다. 거래비용과 정산금의 이자를 생략한다.</p>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th align="right">매도가</th>
+<th align="right">청산가</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>첫 계약</td>
+<td align="right">73</td>
+<td align="right">70</td>
+</tr>
+<tr>
+<td>둘째 계약</td>
+<td align="right">69</td>
+<td align="right">67</td>
+</tr>
+<tr>
+<td>셋째 계약</td>
+<td align="right">65</td>
+<td align="right">66</td>
+</tr>
+</tbody></table>
+<ol>
+<li>헤지비율 1에서 선물손익, 배럴당 실효 판매가격, 현물 하락폭 중 상쇄한 비율을 구하라.</li>
+<li>실효 판매가격을 최초 선물가격, 두 차례의 롤오버 가격 차이, 최종 베이시스로 분해하라.</li>
+<li>헤지비율 1.25를 적용한 실효 판매가격과, 마지막 구간에 확대되는 노출을 설명하라.</li>
+</ol>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>80계약 매도의 배럴당 정산손익은 <span class="math-inline">\((73-70)+(69-67)+(65-66)=4\)</span>달러다. 총 선물이익은 <strong>320,000달러</strong>, 실효 판매가격은 <strong>68달러</strong>, 현물 하락폭 11달러 중 상쇄분은 <span class="math-inline">\(4/11\approx36.36\%\)</span>다.</p>
+<div class="equation">\[P_{\mathrm{eff}}=73+(69-70)+(65-67)+(64-66)=68.\]</div>
+<p>롤오버 때의 두 차이는 <strong>새 매도가−직전 청산가</strong>, 마지막 차이는 <strong>현물−최종 선물</strong>이다. 헤지비율 1.25에서는 매도 수량이 100계약이므로 선물이익은 400,000달러, 실효 가격은 69달러가 된다. 마지막 구간에서는 선물이 65에서 66으로 올라 매도손실이 나므로 과잉헤지의 손실도 그 구간에서 커진다. 유리한 경로에서의 높은 실효 가격만으로 헤지비율을 평가할 수 없다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/04.html#s26">4장 26번</a><a href="lecture/05.html#s20">5장 20번</a><a href="lecture/06.html#s23">6장 23번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-a08" data-question="a08" data-type="계산형" data-topic="선도·선물과 헤지" data-assignment="true" data-mock="B">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><strong>과제 응용</strong><span aria-hidden="true">·</span><span>계산형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>달러로 자금을 조달해 외화 선도를 복제</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>1파운드의 현물 가격은 1.24달러다. 6개월 만기 외화선도의 인도가격은 1.265달러/파운드이고, 연속복리 무위험금리는 달러 4%, 파운드 2%다. 같은 금리에서 차입과 예치, 현물 환전이 가능하고 비용은 생략한다. 공정가격, 오늘 필요한 외화 수량과 차입금, 만기 순이익을 기초통화 1파운드 기준으로 구하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>6개월 뒤 1파운드를 만들려면 오늘 <span class="math-inline">\(e^{-0.02(0.5)}\)</span>파운드만 사서 예치하면 된다. 필요한 달러 차입액은 <span class="math-inline">\(1.24e^{-0.01}\approx1.227662\)</span>달러이고 만기 상환액은</p>
+<div class="equation">\[F^*=1.24e^{(0.04-0.02)(0.5)}\approx1.252462.\]</div>
+<p>선도가 비싸므로 1파운드 <strong>선도 매도</strong>를 동시에 한다. 오늘은 달러 차입금으로 외화를 사서 예치하므로 순현금 0이다. 만기에는 예금에서 나온 1파운드를 인도해 1.265달러를 받고 차입을 갚는다. 남는 이익은 <strong>약 0.012538달러/파운드</strong>다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/05.html#s13">5장 13번</a><a href="lecture/05.html#s14">5장 14번</a><a href="lecture/05.html#s22">5장 22번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-a09" data-question="a09" data-type="계산형" data-topic="선도·선물과 헤지" data-assignment="true" data-mock="A">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><strong>과제 응용</strong><span aria-hidden="true">·</span><span>계산형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>시장 지수선물이 복제비용보다 싼 경우</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>지수는 320, 연속복리 금리는 6%, 연속 배당수익률은 2.4%다. 6개월 만기 선물은 321에서 거래된다. 금리는 확정되어 있고 선물의 정산금은 만기 기준으로 운용·조달할 수 있다. 가용 수량은 연속적이며 주가지수 바스켓의 공매도와 배당 정산도 가능하다. 차익에 붙는 거래비용은 만기 기준 지수 1.2포인트다. 선도가격에 대응하는 계약 1단위 기준으로 필요한 거래와 순이익을 구하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><div class="equation">\[F^*=320e^{(0.06-0.024)0.5}\approx325.8122.\]</div>
+<p>시장 선물이 더 싸므로 <strong>선물 매수와 현물 공매도</strong>를 묶는다. 오늘 바스켓 <span class="math-inline">\(e^{-0.024(0.5)}\)</span>단위를 공매도하고 매도대금을 무위험으로 운용한다. 배당 지급의무를 추가 공매도로 충당하면 만기에 반환할 바스켓은 1단위다. 시점 <span class="math-inline">\(u\)</span>에 정산되는 선물은 직전 정산부터 <span class="math-inline">\(e^{-0.06(T-u)}\)</span>단위 보유한다. 정산금을 만기까지 운용하면 이 보유 수량에 <span class="math-inline">\(e^{0.06(T-u)}\)</span>가 곱해져 가격 변화분 한 단위가 된다. 모든 변화분을 더한 만기 손익은 <span class="math-inline">\(S_T-321\)</span>이다.</p>
+<p>만기에는 운용액 325.8122, 현물 상환비용 <span class="math-inline">\(-S_T\)</span>, 파생 손익 <span class="math-inline">\(S_T-321\)</span>을 합친다. 1.2를 빼면 <strong>3.6122포인트</strong>가 남는다. 공매도나 배당 조달이 제약되면 이 거래를 같은 비용에 구성할 수 있는지부터 확인한다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/05.html#s15">5장 15번</a><a href="lecture/05.html#s17">5장 17번</a><a href="lecture/05.html#s22">5장 22번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-a10" data-question="a10" data-type="정오형" data-topic="선도·선물과 헤지" data-assignment="true" data-mock="B">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><strong>과제 응용</strong><span aria-hidden="true">·</span><span>정오형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>한 경로에서 유리한 과잉헤지</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>판매 헤지를 하는 동안 선물가격이 내려, <span class="math-inline">\(h=1.25\)</span>의 실효 판매가격이 <span class="math-inline">\(h=1\)</span>보다 높았다. 이 사실은 <span class="math-inline">\(h=1.25\)</span>가 두 비율 중 분산도 더 작다는 것을 보장한다.</p>
+</div><div class="prep-quiz" data-prep-quiz data-answer="X" hidden>
+      <button type="button" data-pick="O" aria-pressed="false" aria-label="옳다">O</button>
+      <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
+      <span class="prep-feedback" role="status"></span>
+    </div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>X.</strong> 관측한 한 경로에서 선물 매도의 이익이 컸다는 사실은 분산을 결정하지 않는다. 예를 들어 현물과 선물의 가격변화가 항상 같으면 <span class="math-inline">\(h=1\)</span>의 잔여손익은 0이고, <span class="math-inline">\(h=1.25\)</span>에서는 <span class="math-inline">\(-0.25\Delta S\)</span>가 남는다. 반대로 두 가격의 움직임 크기가 다르면 최적 <span class="math-inline">\(h\)</span>가 1보다 클 수도 있다. 판매 결과와 <strong>여러 상태에서의 변동</strong>을 구분한다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/03.html#s09">3장 9번</a><a href="lecture/06.html#s03">6장 3번</a><a href="lecture/06.html#s24">6장 24번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-a11" data-question="a11" data-type="계산형" data-topic="선도·선물과 헤지" data-assignment="true" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><strong>과제 응용</strong><span aria-hidden="true">·</span><span>계산형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>하위 5% 현금흐름을 목표에 맞추기</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>환율 <span class="math-inline">\(S_T\)</span>는 외화 1단위당 달러다. 기업의 기존 만기 현금흐름은 <span class="math-inline">\(20+80S_T\)</span>백만 달러다. 평균 환율은 1.00, 하위 5% 환율은 0.8355, 선도환율은 0.98이다. 외화 선도 매수를 양수로 표시한 수량 <span class="math-inline">\(Q\)</span>의 단위는 백만 외화다. 헤지 후 현금흐름의 환율 기울기가 음수가 되지 않는 범위에서 하위 5% 현금흐름을 97백만 달러로 만드는 수량을 구하고, 그때 평균과 완전헤지 결과를 비교하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>순현금흐름은 <span class="math-inline">\(20+(80+Q)S_T-0.98Q\)</span>다. <span class="math-inline">\(80+Q&gt;0\)</span>이면 낮은 환율이 낮은 현금흐름을 만들므로 <span class="math-inline">\(S_T=0.8355\)</span>를 대입한다. 미헤지 하위값은 <span class="math-inline">\(20+80(0.8355)=86.84\)</span>다. 필요한 증가분은 10.16이므로</p>
+<div class="equation">\[Q=\frac{97-86.84}{0.8355-0.98}\approx-70.3114.\]</div>
+<p>따라서 외화 약 70.3114백만 단위를 <strong>매도</strong>한다. 남은 환율 기울기는 약 9.69로 양수다. 평균은 <span class="math-inline">\(100+Q(1.00-0.98)\approx98.5938\)</span>백만 달러다. 완전헤지 <span class="math-inline">\(Q=-80\)</span>에서는 환율이 지워져 평균과 하위 5%가 모두 98.4백만 달러가 된다. 부분헤지는 목표를 채우면서 평균을 더 확보하되 환율 민감도가 남는 선택이다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/06.html#s02">6장 2번</a><a href="lecture/06.html#s13">6장 13번</a><a href="lecture/06.html#s14">6장 14번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p01" data-question="p01" data-type="선택형" data-topic="옵션 전략과 무차익" data-assignment="false" data-mock="B">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>선택형</span><span aria-hidden="true">·</span><span>옵션 전략과 무차익</span></p>
+        <h3>만기 가격이 내려갈 때 유리한 조합</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>낮은 행사가와 높은 행사가 사이에서 만기 가격을 조금 내린다고 하자. 같은 만기의 옵션을 쓰며 이 질문에서는 이미 낸 프리미엄이 변하지 않는다고 본다. 그 구간에서 만기 손익이 <strong>증가하는</strong> 조합을 모두 골라라.</p>
+<ul>
+<li>A. 낮은 행사가 콜 매수 + 높은 행사가 콜 매도</li>
+<li>B. 낮은 행사가 콜 매도 + 높은 행사가 콜 매수</li>
+<li>C. 낮은 행사가 풋 매수 + 높은 행사가 풋 매도</li>
+<li>D. 같은 행사가의 콜과 풋을 매수한 조합에서, 주가가 그 행사가보다 낮은 경우</li>
+</ul>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>B와 D.</strong> 두 행사가 사이에서 A의 기울기는 <span class="math-inline">\(+1\)</span>, B의 기울기는 <span class="math-inline">\(-1\)</span>이다. C에서는 높은 행사가의 매도 풋만 양의 지급의무를 만들어 조합 손익의 기울기가 <span class="math-inline">\(+1\)</span>이다. D에서는 풋 지급액만 남아 기울기가 <span class="math-inline">\(-1\)</span>이다. 손익이 <strong>개선되는 방향</strong>과 초기 프리미엄까지 회수해 <strong>순이익이 양수인지</strong>는 각각 기울기와 손익분기점으로 판단한다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/07.html#s07">7장 7번</a><a href="lecture/07.html#s09">7장 9번</a><a href="lecture/08.html#s17">8장 17번</a><a href="lecture/08.html#s24">8장 24번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p02" data-question="p02" data-type="계산형" data-topic="옵션 전략과 무차익" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>계산형</span><span aria-hidden="true">·</span><span>옵션 전략과 무차익</span></p>
+        <h3>행사가가 다른 콜과 풋을 함께 매도</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>같은 만기의 행사가 92인 풋과 행사가 108인 콜을 한 개씩 매도해 프리미엄 2와 3을 받았다. 두 옵션 모두 단위 수량은 1이고 이자는 생략한다. 이 조합의 명칭, 만기 지급액과 투자손익을 구간별로 적고 손익분기점을 구하라. <span class="math-inline">\(S_T=115\)</span>에서 지급액과 투자손익은 각각 얼마인가?</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>서로 다른 행사가의 풋과 콜을 매도한 <strong>short strangle</strong>이다. 지급액은 <span class="math-inline">\(-(92-S_T)^+-(S_T-108)^+\)</span>이고, 투자손익은 여기에 초기 순유입 5를 더한다.</p>
+<div class="equation">\[\Pi_T=
+\begin{cases}
+S_T-87,&amp;S_T&lt;92,\\
+5,&amp;92\le S_T\le108,\\
+113-S_T,&amp;S_T&gt;108.
+\end{cases}\]</div>
+<p>왼쪽 손익분기점은 <strong>87</strong>, 오른쪽은 <strong>113</strong>이다. 115에서는 콜에 7을 지급하므로 만기 지급액은 <strong>−7</strong>, 투자손익은 <strong>−2</strong>다. 그래프에는 92와 108에서 꺾이는 지점, 가운데 높이 5, 가로축과의 교점 87과 113을 표시한다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/08.html#s25">8장 25번</a><a href="lecture/08.html#s27">8장 27번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p03" data-question="p03" data-type="계산형" data-topic="이항모형과 행사" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>계산형</span><span aria-hidden="true">·</span><span>이항모형과 행사</span></p>
+        <h3>두 단계 나무와 공매도의 상승손실</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>주가 80, 각 단계 상승배수 1.12, 하락배수 0.92, 한 단계 무위험 성장배수 1인 시장이다. 배당은 없다. 주식을 한 주 공매도하고 행사가 84의 유럽형 콜로 상승손실을 막는다.</p>
+<ol>
+<li>두 단계 뒤 세 주가와 이 조합의 만기 지급액을 구하라. 콜 대신 같은 행사가의 풋을 매수하면 높은 주가에서 무엇이 달라지는가?</li>
+<li>위험중립 상승 가중치, 콜 프리미엄, 초기 순유입을 계산하라. 비용과 이자를 생략했을 때의 최대손실을 구하라.</li>
+</ol>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>두 단계 뒤의 주가는 <span class="math-inline">\(80(1.12)^2=100.352\)</span>, <span class="math-inline">\(80(1.12)(0.92)=82.432\)</span>, <span class="math-inline">\(80(0.92)^2=67.712\)</span>다. 주식을 되갚을 때의 현금흐름과 콜을 합하면 <span class="math-inline">\(-S_T+(S_T-84)^+=-\min(S_T,84)\)</span>이다. 지급액은 각각 <strong>−84, −82.432, −67.712</strong>다. 풋은 84 위에서는 지급하지 않으므로 높은 주가에서 주식을 되사는 비용을 막지 못한다.</p>
+<p><span class="math-inline">\(q=(1-0.92)/(1.12-0.92)=0.4\)</span>이고 콜은 두 번 상승할 때만 16.352를 지급한다. 프리미엄은 <span class="math-inline">\(0.4^2(16.352)=2.61632\)</span>다. 초기 순유입은 <span class="math-inline">\(80-2.61632=77.38368\)</span>, 가장 큰 만기 지출은 84이므로 최대손실은 <strong>6.61632</strong>다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/08.html#s09">8장 9번</a><a href="lecture/09.html#s17">9장 17번</a><a href="lecture/09.html#s19">9장 19번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p04" data-question="p04" data-type="정오형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>정오형</span><span aria-hidden="true">·</span><span>Black–Scholes와 Greeks</span></p>
+        <h3>변동성이 오를 때의 유럽형 풋</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>무배당 Black–Scholes 모형에서 주가·행사가·금리·잔존만기를 고정한다. 변동성이 양수이고 만기가 남아 있다면 변동성이 증가할 때 유럽형 풋 가격은 오른다. 현재 주가, 행사가, 금리의 변화 효과도 같은 모형에서 부호로 적어 보라.</p>
+</div><div class="prep-quiz" data-prep-quiz data-answer="O" hidden>
+      <button type="button" data-pick="O" aria-pressed="false" aria-label="옳다">O</button>
+      <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
+      <span class="prep-feedback" role="status"></span>
+    </div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>O.</strong> <span class="math-inline">\(\mathcal V=S\sqrt{\tau}\phi(d_1)&gt;0\)</span>이다. 위험중립 평균주가를 기준으로 분포가 더 퍼지면, 풋은 낮은 주가에서 더 큰 지급액을 얻고 높은 주가 구간의 지급액은 0에 멈춘다. 나머지를 고정했을 때 풋의 가격 민감도는 주가 <strong>−</strong>, 행사가 <strong>+</strong>, 변동성 <strong>+</strong>, 금리 <strong>−</strong>다. 금리는 행사 시 받을 <span class="math-inline">\(K\)</span>의 현재가치를 낮추는 방향이다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/07.html#s14">7장 14번</a><a href="lecture/12.html#s23">12장 23번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p05" data-question="p05" data-type="계산형" data-topic="이항모형과 행사" data-assignment="false" data-mock="A">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>계산형</span><span aria-hidden="true">·</span><span>이항모형과 행사</span></p>
+        <h3>이항모형에서 풋가격과 주식 헤지 수량</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>현재 주가는 100이고 6개월 뒤 주가는 상승 시 120, 하락 시 85다. 실제 상승확률은 65%, 연속복리 무위험금리는 4%, 유럽형 풋의 행사가격은 105다. 배당은 없다.</p>
+<ol>
+<li>위험중립 상승 가중치와 풋가격을 구하라.</li>
+<li>주식 100주의 만기가치를 상수로 만들려면 풋을 몇 개, 어느 방향으로 거래해야 하는가? 각 상태에서 합계 지급액을 확인하라.</li>
+</ol>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>무위험 성장배수는 <span class="math-inline">\(e^{0.04(0.5)}\)</span>다. 따라서</p>
+<div class="equation">\[q=\frac{e^{0.02}-0.85}{1.20-0.85}\approx0.48629,\qquad
+p=e^{-0.02}(1-q)20\approx10.0708.\]</div>
+<p>풋은 상승 때 0, 하락 때 20을 지급한다. 실제 상승확률 65%는 두 상태가 발생하는 빈도에 관한 값이고, 가격에 쓰는 <span class="math-inline">\(q\)</span>는 주식·채권의 복제비용에서 나온다.</p>
+<p>100주에 풋 <span class="math-inline">\(n\)</span>개를 <strong>매수</strong>하면 상승 때 12,000, 하락 때 <span class="math-inline">\(8{,}500+20n\)</span>이다. 같게 두면 <span class="math-inline">\(n=175\)</span>이고 두 상태의 합이 12,000으로 고정된다. 풋 델타 <span class="math-inline">\(-20/35\approx-0.57143\)</span>에 175를 곱해도 주식의 양의 델타 100이 상쇄된다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/09.html#s08">9장 8번</a><a href="lecture/09.html#s12">9장 12번</a><a href="lecture/09.html#s13">9장 13번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p06" data-question="p06" data-type="서술형" data-topic="이항모형과 행사" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>서술형</span><span aria-hidden="true">·</span><span>이항모형과 행사</span></p>
+        <h3>정책 사건의 위험중립 가중치 읽기</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>한 기간의 무위험 수익률이 0%다. 시장 안정화 조치가 시행되면 주가는 1.8% 오르고, 없으면 1.1% 내린다. 데이터로 추정한 실제 시행 확률은 28%다. 위험중립 가중치를 구하고, 실제확률과의 차이 및 실제 기대수익률의 뜻을 설명하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>위험중립 가중치 <span class="math-inline">\(q\)</span>는 <span class="math-inline">\(q(1.018)+(1-q)(0.989)=1\)</span>을 만족해야 한다. 따라서 <span class="math-inline">\(q=0.011/0.029\approx37.93\%\)</span>다. 이 가중치는 데이터 확률보다 약 9.93%포인트 높다. 주식과 무위험채권의 가격을 동시에 재현하는 <strong>가격평가 가중치</strong>다. 실제 시행확률에 대한 시장의 믿음을 추정하려면 상태별 위험 보상을 별도로 알아야 한다.</p>
+<p>실제확률에서 기대수익률은 <span class="math-inline">\(0.28(0.018)-0.72(0.011)=-0.00288\)</span>, 즉 <strong>−0.288%</strong>다. 이는 모형에 넣은 <span class="math-inline">\(P\)</span> 아래의 기대 초과수익이다. 채점에서는 두 비율의 차이와 각각 어떤 계산에 쓰이는지를 제시한다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/09.html#s08">9장 8번</a><a href="lecture/09.html#s10">9장 10번</a><a href="lecture/11.html#s12">11장 12번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p07" data-question="p07" data-type="계산형" data-topic="이항모형과 행사" data-assignment="false" data-mock="A">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>계산형</span><span aria-hidden="true">·</span><span>이항모형과 행사</span></p>
+        <h3>확정 현금배당과 미국형 콜</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>주가 60인 주식을 두 단계 나무로 평가한다. 각 단계의 상승·하락 배수는 1.20과 0.85, 무위험금리는 0이다. 첫 단계 끝에서 배당락 직전 주가를 먼저 관측하고, 곧바로 주당 확정 현금배당 8을 지급해 주가가 그만큼 내려간다. 둘째 단계의 배수는 <strong>배당락 이후 주가</strong>에 적용한다. 미국형 보유자는 배당락 직전에 행사해 배당을 받을 수 있다. 모든 옵션의 행사가격은 58이다.</p>
+<ol>
+<li>배당락 직전과 직후의 주가 및 각 가지의 만기 주가를 구하라.</li>
+<li>유럽형과 미국형 콜의 가격을 비교하라. 최초 시점의 즉시 행사도 확인하라.</li>
+<li>같은 조건의 유럽형 풋가격을 배당을 반영한 parity로 구하라.</li>
+</ol>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>배당락 직전 주가는 상승 노드에서 72, 하락 노드에서 51이다. 각각 배당 8을 빼면 직후 주가는 64와 43이다. 둘째 단계의 상승·하락 배수를 여기에 곱하면 만기 주가가 각각 <span class="math-inline">\((76.8,54.4)\)</span>와 <span class="math-inline">\((51.6,36.55)\)</span>가 된다.</p>
+<p>첫 단계에서 주식을 가진 사람은 배당락 직전 주가만큼을 배당과 배당락 직후의 주식으로 나누어 받는다. 둘째 단계에는 추가 배당이 없다. 두 단계 모두 금리가 0이므로, 직전 시점의 주가와 다음 상태 지급액의 가중평균이 같아야 한다. 각 상태를 주가의 배수로 써서 <span class="math-inline">\(1=1.20q+0.85(1-q)\)</span>를 풀면 <span class="math-inline">\(q=3/7\)</span>이다.</p>
+<p>유럽형 콜의 만기 지급액은 최고 노드의 18.8만 양수다. 첫 단계 상승 노드의 계속 보유가치는 <span class="math-inline">\((3/7)(18.8)\approx8.0571\)</span>이고, 하락 노드는 0이다. 최초 유럽형 가격은 <strong>3.4531</strong>이다.</p>
+<p>미국형은 첫 상승 노드의 배당락 직전에 <span class="math-inline">\(72-58=14\)</span>로 행사하는 것이 유리하다. 하락 노드 가치는 0이므로 최초 계속 보유가치는 <span class="math-inline">\((3/7)(14)=6\)</span>이다. 처음 바로 행사하면 <span class="math-inline">\(60-58=2\)</span>이므로 처음에는 <strong>보유</strong>, 미국형 가격은 <strong>6</strong>이다. 조기행사권의 현재 가치는 약 2.5469다.</p>
+<p>유럽형에서는 <span class="math-inline">\(c-p=(60-8)-58=-6\)</span>이므로 <strong><span class="math-inline">\(p=9.4531\)</span></strong>이다. 만기 주식 한 주를 확보하는 비용에서 배당 8을 빼는 것이 핵심이다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/07.html#s19">7장 19번</a><a href="lecture/07.html#s20">7장 20번</a><a href="lecture/09.html#s19">9장 19번</a><a href="lecture/09.html#s22">9장 22번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p08" data-question="p08" data-type="계산형" data-topic="옵션 전략과 무차익" data-assignment="false" data-mock="B">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>계산형</span><span aria-hidden="true">·</span><span>옵션 전략과 무차익</span></p>
+        <h3>과대평가된 풋을 복제 포트폴리오로 거래</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>주가 80, 행사가 82, 해당 만기의 할인인자 0.96이다. 무배당 주식의 같은 만기 유럽형 콜이 8, 풋도 8에 거래된다. 거래비용과 공매도 제약은 없다고 하자. 복제비용과 차익을 구하고, 만기에 두 가격 구간에서 지급액이 상쇄되는지 확인하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>풋은 콜 매수, 주식 공매도, 만기 82를 받는 채권 매수로 만든다. 비용은 <span class="math-inline">\(8-80+82(0.96)=6.72\)</span>다. 따라서 시장 풋을 8에 팔고 이 복제 조합을 6.72에 사면 <strong>오늘 1.28</strong>을 받는다.</p>
+<ul>
+<li><span class="math-inline">\(S_T\ge82\)</span>이면 복제 조합의 지급은 <span class="math-inline">\((S_T-82)-S_T+82=0\)</span>이다.</li>
+<li><span class="math-inline">\(S_T&lt;82\)</span>이면 복제 조합이 <span class="math-inline">\(0-S_T+82=82-S_T\)</span>를 지급한다. 이 돈으로 매도한 풋의 의무를 갚는다.</li>
+</ul>
+<p>만기의 순지급액은 항상 0이다. 두 상태에서 지급 시점·자산·행사가가 같아야 오늘의 가격차가 잠긴다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/07.html#s17">7장 17번</a><a href="lecture/07.html#s18">7장 18번</a><a href="lecture/11.html#s08">11장 8번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p09" data-question="p09" data-type="서술형" data-topic="선도·선물과 헤지" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>서술형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>보관비가 주어져도 가격이 한 점으로 정해지는가</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>한 원자재의 현물가격과 각 보관비 지급액이 알려져 있다. 현물을 사서 보관한 뒤 선도로 인도할 수 있다. 현재 재고의 생산상 편익은 알려져 있지 않고, 재고를 빌려 공매도할 수도 없다. 순수 보유비용으로 계산한 값을 어떤 가격 경계로 해석할 수 있는가? 이미 맺은 선도의 가치를 평가할 때 추가로 필요한 정보도 설명하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>현물과 각 날짜의 보관비를 오늘 가치로 합하고 만기까지 불리면 인도를 위해 피할 수 없는 <strong>매입·보관 복제비용</strong>이 나온다. 선도가 그 값보다 높다면 현물을 사 보관하고 동시에 선도를 팔아 차이를 얻을 수 있다. 따라서 이 경로가 가능한 조건에서 비용은 <strong>상한</strong>이다.</p>
+<p>그 값보다 싼 선도에서 반대 거래를 하려면 지금 재고를 빌려 팔 수 있어야 한다. 생산을 이어 갈 수 있는 재고의 편익도 현재에 남는다. 그래서 제시된 조건만으로는 공정가격이 한 점으로 정해지지 않는다. 기존 매수 선도는 같은 인도조건의 새 선도가격 <span class="math-inline">\(F_{t,T}\)</span>를 알면 <span class="math-inline">\((F_{t,T}-K)D(t,T)\)</span>로 평가한다. 채점에서는 <strong>실행 가능한 거래 방향</strong>과 <strong>새 계약가격이 필요한 이유</strong>를 명시한다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/05.html#s06">5장 6번</a><a href="lecture/05.html#s07">5장 7번</a><a href="lecture/05.html#s16">5장 16번</a><a href="lecture/05.html#s23">5장 23번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p10" data-question="p10" data-type="계산형" data-topic="선도·선물과 헤지" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>계산형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>선지급 보관비와 기존 선도의 가치</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>현물가격은 120이다. 앞으로 1년 동안 보관하려면 오늘 4, 6개월 뒤 4를 선지급해야 한다. 연속복리 금리는 6%이며 편익수익률은 0이다. 현물 매수·공매도와 보관을 모두 제시된 조건대로 할 수 있다. 1년 만기 선도 매수가 공정 인도가격에 체결됐고, 6개월 뒤 남은 보관비가 모두 지급된 시점의 현물가격은 135다. 최초 인도가격과 6개월 뒤 기존 선도의 가치를 구하라. 그날 새로 매수해 보관하는 경우에도 남은 보관비는 이미 거래가격에 포함되어 별도 청구되지 않는다.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>오늘 현물 매입과 첫 보관비에는 124가 필요하고, 두 번째 4는 반년만 조달한다.</p>
+<div class="equation">\[K=(120+4)e^{0.06}+4e^{0.03}\approx135.7895.\]</div>
+<p>6개월 뒤에는 남은 확정 별도 보관비가 없으므로 새 인도가격은 <span class="math-inline">\(135e^{0.03}\)</span>이다. 기존 매수의 가치는</p>
+<div class="equation">\[f_{0.5}=(135e^{0.03}-K)e^{-0.03}
+=135-Ke^{-0.03}\approx3.2236.\]</div>
+<p>기존 인도가격 <span class="math-inline">\(K\)</span>는 체결 때 정한 값이다. 그날 새로 같은 자산을 확보하는 비용에는 그날 이후의 지급만 들어간다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/05.html#s07">5장 7번</a><a href="lecture/05.html#s08">5장 8번</a><a href="lecture/05.html#s12">5장 12번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p11" data-question="p11" data-type="계산형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="B">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>계산형</span><span aria-hidden="true">·</span><span>Black–Scholes와 Greeks</span></p>
+        <h3>Black–Scholes 근사와 parity 검산</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>무배당 주식의 가격은 100, 행사가 103, 잔존만기 0.5년, 무위험금리 4%, 변동성 20%, 실제 기대수익률 10%다. 표준정규 누적분포를 <span class="math-inline">\(\Phi(x)\approx0.5+x/\sqrt{2\pi}\)</span>로 근사하여 유럽형 콜과 풋의 가격을 계산하라. 같은 만기 풋의 값을 parity로 검산하고, 어떤 금리를 <span class="math-inline">\(d_1\)</span>에 넣는지 설명하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>복제가격을 구하는 위험중립 분포에서 주가의 drift는 무위험금리 4%다. 실제 기대수익률 10%는 실제 주가 분포를 예측할 때 쓰인다.</p>
+<div class="equation">\[d_1=\frac{\ln(100/103)+(0.04+0.20^2/2)0.5}{0.20\sqrt{0.5}}\approx0.00312,\quad
+d_2=d_1-0.20\sqrt{0.5}\approx-0.13830.\]</div>
+<p>근사 누적확률은 <span class="math-inline">\(\Phi(d_1)\approx0.501245\)</span>, <span class="math-inline">\(\Phi(d_2)\approx0.444826\)</span>이다. 콜은 <span class="math-inline">\(100(0.501245)-103e^{-0.02}(0.444826)\approx\mathbf{5.2147}\)</span>이다. 풋도 <span class="math-inline">\(\Phi(-x)=1-\Phi(x)\)</span>를 사용해 구할 수 있다. parity로 확인하면 <span class="math-inline">\(p=c-100+103e^{-0.02}\approx\mathbf{6.1751}\)</span>이다. 숫자는 문제에서 지정한 누적확률 근사를 따른 값이다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/11.html#s07">11장 7번</a><a href="lecture/11.html#s08">11장 8번</a><a href="lecture/11.html#s12">11장 12번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p12" data-question="p12" data-type="계산형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="A">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>계산형</span><span aria-hidden="true">·</span><span>Black–Scholes와 Greeks</span></p>
+        <h3>델타를 재조정하고 현금계정까지 계산</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>금융기관이 행사가 52인 콜을 1,000개 발행해 주당 프리미엄 4.8을 받는다. 옵션 한 개는 주식 한 주에 대응하고 배당과 거래비용은 없다. 다음 표의 델타는 해당 날짜의 입력값으로 계산되어 있다. 각 구간의 무위험 성장배수는 1.01이고, 주식 수량은 처음과 중간에만 조정한다.</p>
+<table>
+<thead>
+<tr>
+<th>시점</th>
+<th align="right">주가</th>
+<th align="right">콜 매수 델타</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>최초</td>
+<td align="right">50</td>
+<td align="right">0.52</td>
+</tr>
+<tr>
+<td>중간</td>
+<td align="right">47</td>
+<td align="right">0.35</td>
+</tr>
+<tr>
+<td>만기</td>
+<td align="right">56</td>
+<td align="right">지급액으로 결제</td>
+</tr>
+</tbody></table>
+<p>최초 프리미엄을 현금계정에 넣는다. 날짜별 주식 수량과 현금계정의 잔액, 만기 총손익을 구하라. 주식 헤지 없이 프리미엄만 무위험으로 운용했을 때의 만기 손익도 비교하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>콜 매도 포지션의 음의 델타를 상쇄하려면 처음 520주, 중간부터 350주를 보유한다. 처음 현금계정은 <span class="math-inline">\(B_0=4{,}800-520(50)=-21{,}200\)</span>이다. 중간에는 이전 차입에 이자가 붙고, 170주를 47에 팔아 차입을 줄인다.</p>
+<div class="equation">\[B_1=1.01B_0+170(47)=-13{,}422,\qquad
+B_T=1.01B_1=-13{,}556.22.\]</div>
+<p>만기에는 주식 가치 <span class="math-inline">\(350(56)=19{,}600\)</span>과 콜 지급액 <span class="math-inline">\(-1{,}000(56-52)=-4{,}000\)</span>을 현금계정에 합쳐 <strong>2,043.78</strong>을 얻는다. 미헤지 손익은 <span class="math-inline">\(4{,}800(1.01)^2-4{,}000=\mathbf{896.48}\)</span>이다. 이 경로에서는 만기에 주가가 반등했을 때 남겨 둔 주식 350주가 옵션 지급액의 일부를 메운다. 다른 경로에서는 주식 손익이 다르므로 헤지 성과도 달라진다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/10.html#s10">10장 10번</a><a href="lecture/12.html#s04">12장 4번</a><a href="lecture/12.html#s06">12장 6번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p13" data-question="p13" data-type="계산형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>계산형</span><span aria-hidden="true">·</span><span>Black–Scholes와 Greeks</span></p>
+        <h3>콜 매도 감마가 가장 음수인 주가</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>무배당 유럽형 콜을 하나 매도했다. 행사가 112, 잔존만기 1년, 무위험금리 5%, 변동성 25%다. 다른 입력을 고정하고 주가를 바꿀 때, 매도 포지션의 감마가 가장 작은 주가를 유도하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>콜 매도 감마는 <span class="math-inline">\(-\Gamma_c\)</span>이므로 가장 작은 값은 매수 감마 <span class="math-inline">\(\Gamma_c=\phi(d_1)/(S\sigma\sqrt\tau)\)</span>가 최대인 주가에서 생긴다. <span class="math-inline">\(x=\ln S\)</span>라 두면 <span class="math-inline">\(\partial d_1/\partial x=1/(\sigma\sqrt\tau)\)</span>이므로</p>
+<div class="equation">\[\frac{\partial \ln\Gamma_c}{\partial x}
+=-1-\frac{d_1}{\sigma\sqrt\tau}.\]</div>
+<p>0으로 놓으면 <span class="math-inline">\(d_1=-\sigma\sqrt\tau\)</span>다. 두 번째 미분은 <span class="math-inline">\(-1/(\sigma^2\tau)&lt;0\)</span>이다. <span class="math-inline">\(d_1\)</span>의 정의에 대입하면 <span class="math-inline">\(S=Ke^{-(r+3\sigma^2/2)\tau}\)</span>이고, 예제 값은 <strong>약 97.0037</strong>이다. 분자 밀도뿐 아니라 분모의 <span class="math-inline">\(S\)</span>도 함께 변한다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/12.html#s08">12장 8번</a><a href="lecture/12.html#s09">12장 9번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p14" data-question="p14" data-type="계산형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="B">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>계산형</span><span aria-hidden="true">·</span><span>Black–Scholes와 Greeks</span></p>
+        <h3>델타 중립인 short straddle의 감마</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>주가 40, 무위험금리 2%, 변동성 25%, 잔존만기 0.64년인 무배당 주식이 있다. 같은 행사가의 유럽형 콜과 풋을 한 개씩 판다. 현재 델타가 0이 되도록 행사가를 정하고, 포트폴리오의 감마를 구하라. 주가가 아주 짧은 시간에 오르거나 내릴 때 곡률항의 부호는 무엇인가?</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>매도 조합의 델타는 <span class="math-inline">\(-[\Phi(d_1)+\Phi(d_1)-1]=1-2\Phi(d_1)\)</span>다. 따라서 <span class="math-inline">\(d_1=0\)</span>이어야 하고,</p>
+<div class="equation">\[K=40e^{(0.02+0.25^2/2)0.64}\approx41.3338.\]</div>
+<p>두 매수 옵션의 감마가 같으므로 매도 조합의 감마는 <span class="math-inline">\(-2\phi(0)/(40\cdot0.25\sqrt{0.64})\approx\mathbf{-0.09974}\)</span>다. 주가 변화의 곡률 효과는 <span class="math-inline">\(\frac12\Gamma_{\Pi}(\Delta S)^2\)</span>이므로 상승과 하락 모두에서 음수다. 전체 단기손익에는 시간과 변동성 변화도 들어갈 수 있다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/12.html#s19">12장 19번</a><a href="lecture/12.html#s20">12장 20번</a><a href="lecture/12.html#s22">12장 22번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p15" data-question="p15" data-type="계산형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>계산형</span><span aria-hidden="true">·</span><span>Black–Scholes와 Greeks</span></p>
+        <h3>두 행사가로 델타를 맞출 수 있는가</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>무배당 주가 100, 금리 4%, 변동성 24%, 만기 1년이다. 행사가 <span class="math-inline">\(K_c=106\)</span>인 콜 한 개와 행사가 <span class="math-inline">\(K_p\)</span>인 풋 한 개를 매도한다. <span class="math-inline">\(K_p&lt;100&lt;K_c\)</span>를 요구한다.</p>
+<ol>
+<li>델타 중립이 되려면 <span class="math-inline">\(K_cK_p\)</span>가 어떤 값이어야 하는지 유도하고, 요구 조건을 만족할 수 있는지 판단하라.</li>
+<li>콜 행사가를 120으로 바꾸면 가능한 <span class="math-inline">\(K_p\)</span>와 조합의 감마는 얼마인가?</li>
+</ol>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><span class="math-inline">\(d_{1,c},d_{1,p}\)</span>를 각 행사가로 계산한다. 두 옵션의 <strong>매수</strong> 델타의 합이 0이려면 <span class="math-inline">\(\Phi(d_{1,c})+\Phi(d_{1,p})=1\)</span>이어야 한다. 정규분포의 대칭성과 단조성을 쓰면 <span class="math-inline">\(d_{1,c}+d_{1,p}=0\)</span>이다. 공통 분모를 곱하고 로그를 합치면</p>
+<div class="equation">\[\ln\frac{S^2}{K_cK_p}+2(r+\sigma^2/2)\tau=0
+\quad\Longrightarrow\quad
+K_cK_p=S^2e^{2(r+\sigma^2/2)\tau}.\]</div>
+<p><span class="math-inline">\(K_c=106\)</span>이면 <span class="math-inline">\(K_p\approx108.2563\)</span>이라 <span class="math-inline">\(K_p&lt;100\)</span> 조건을 만족하는 해가 없다. <span class="math-inline">\(K_c=120\)</span>이면 <strong><span class="math-inline">\(K_p\approx95.6264\)</span></strong>로 가능하다. 이때 <span class="math-inline">\(d_{1,c}\approx-0.4730\)</span>이고 <span class="math-inline">\(d_{1,p}\)</span>는 반대 부호다. 정규밀도의 대칭성으로 매도 조합의 감마는</p>
+<div class="equation">\[\Gamma_{\Pi}=-\frac{2\phi(d_{1,c})}{100(0.24)}\approx-0.02973.\]</div>
+<p>행사가를 조정해 방향 민감도를 지워도 곡률 위험은 남는다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/11.html#s14">11장 14번</a><a href="lecture/12.html#s08">12장 8번</a><a href="lecture/12.html#s20">12장 20번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p16" data-question="p16" data-type="정오형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="A">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>정오형</span><span aria-hidden="true">·</span><span>Black–Scholes와 Greeks</span></p>
+        <h3>Itô 공식에서 남는 제곱항</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>Brownian 충격의 평균은 0이어도, 옵션가격의 이차 Taylor 항은 시간 간격을 줄인 극한에서 남을 수 있다. 이때 주가의 확산계수가 <span class="math-inline">\(\sigma S\)</span>라면 곡률에서 생기는 시간당 항은 <span class="math-inline">\(\tfrac12\sigma^2S^2V_{SS}\)</span>다.</p>
+</div><div class="prep-quiz" data-prep-quiz data-answer="O" hidden>
+      <button type="button" data-pick="O" aria-pressed="false" aria-label="옳다">O</button>
+      <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
+      <span class="prep-feedback" role="status"></span>
+    </div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>O.</strong> 충격의 전형적인 크기는 <span class="math-inline">\(\sqrt{\Delta t}\)</span>이고 제곱의 평균은 <span class="math-inline">\(\Delta t\)</span>에 비례한다. <span class="math-inline">\(dS=\mu S\,dt+\sigma S\,dW\)</span>에서 제곱에 남는 항은 <span class="math-inline">\(\sigma^2S^2dt\)</span>다. 이를 <span class="math-inline">\(\frac12V_{SS}(dS)^2\)</span>에 넣으면 제시된 항이 된다. <span class="math-inline">\(\Delta t\Delta S\)</span>와 <span class="math-inline">\((\Delta t)^2\)</span>는 시간 간격을 줄일 때 더 빨리 작아진다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/10.html#s03">10장 3번</a><a href="lecture/10.html#s06">10장 6번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p17" data-question="p17" data-type="서술형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>서술형</span><span aria-hidden="true">·</span><span>Black–Scholes와 Greeks</span></p>
+        <h3>주가의 실제 기대수익률이 PDE에서 사라지는 과정</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>무배당 Black–Scholes 모형에서 실제 주가 drift가 <span class="math-inline">\(\mu\)</span>라고 하자. 옵션 1개 매수에 주식과 현금계정을 사용해 순간의 주가 충격을 상쇄하는 방법을 설명하라. 자기금융 가정에서 옵션의 PDE를 전개하고, <span class="math-inline">\(\mu\)</span>와 <span class="math-inline">\(\sigma\)</span>가 각각 어떻게 처리되는지 설명하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>옵션 하나의 충격항은 <span class="math-inline">\(\sigma SV_SdW\)</span>다. 주식 <span class="math-inline">\(V_S\)</span>주로 같은 충격을 만들고 현금잔액 <span class="math-inline">\(B=V-SV_S\)</span>로 초기 가치를 맞춘다. 주식을 더 살 때 돈은 현금계정에서 나오고, 매도대금도 현금계정으로 들어가는 것이 자기금융이다. 복제 거래의 평균 변화는 <span class="math-inline">\(\mu SV_S+rB\)</span>다.</p>
+<div class="equation">\[V_t+\mu SV_S+\tfrac12\sigma^2S^2V_{SS}
+=\mu SV_S+r(V-SV_S).\]</div>
+<p>양쪽에서 주가 일차 노출 <span class="math-inline">\(\mu SV_S\)</span>가 서로 지워진다. 따라서 <span class="math-inline">\(V_t+\tfrac12\sigma^2S^2V_{SS}+rSV_S-rV=0\)</span>이다. 변동성은 곡률의 효과를 거쳐 남는다. <strong>채점 기준</strong>은 공통 충격의 계수, 현금계정의 이자, 실제 drift의 소거를 순서대로 연결하는 것이다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/10.html#s10">10장 10번</a><a href="lecture/10.html#s11">10장 11번</a><a href="lecture/10.html#s12">10장 12번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p18" data-question="p18" data-type="정오형" data-topic="이항모형과 행사" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>정오형</span><span aria-hidden="true">·</span><span>이항모형과 행사</span></p>
+        <h3>내가격 미국형 콜과 즉시 행사</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>무배당 주식의 미국형 콜에서 금리가 양수이고 잔존만기가 남아 있다. 주가가 행사가를 넘으면 즉시 행사하는 편이 계속 보유하는 것보다 유리하다.</p>
+</div><div class="prep-quiz" data-prep-quiz data-answer="X" hidden>
+      <button type="button" data-pick="O" aria-pressed="false" aria-label="옳다">O</button>
+      <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
+      <span class="prep-feedback" role="status"></span>
+    </div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>X.</strong> 유럽형 콜의 하한은 <span class="math-inline">\(S_0-Ke^{-rT}\)</span>이고, <span class="math-inline">\(r&gt;0\)</span>에서 이 값은 즉시 행사액 <span class="math-inline">\(S_0-K\)</span>보다 크다. 미국형의 계속 보유가치는 적어도 만기까지 기다리는 유럽형의 가치에 해당한다. 일찍 행사하면 <span class="math-inline">\(K\)</span>를 미리 내고 하락 때 행사를 포기할 선택도 잃는다. 배당이 있는 경우에는 배당 수취의 가치가 조기행사 판단에 추가된다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/07.html#s15">7장 15번</a><a href="lecture/07.html#s20">7장 20번</a><a href="lecture/09.html#s22">9장 22번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p19" data-question="p19" data-type="정오형" data-topic="옵션 전략과 무차익" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>정오형</span><span aria-hidden="true">·</span><span>옵션 전략과 무차익</span></p>
+        <h3>확정 배당이 있는 유럽형 parity</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>만기 전에 지급되는 확정 현금배당의 현재가치가 <span class="math-inline">\(I\)</span>다. 같은 기초자산·행사가·만기의 유럽형 콜과 풋에서는 <span class="math-inline">\(c-p=S_0-I-Ke^{-rT}\)</span>가 성립할 수 있다. 배당을 차감하는 이유를 현금흐름으로 설명하라.</p>
+</div><div class="prep-quiz" data-prep-quiz data-answer="O" hidden>
+      <button type="button" data-pick="O" aria-pressed="false" aria-label="옳다">O</button>
+      <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
+      <span class="prep-feedback" role="status"></span>
+    </div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>O.</strong> 콜 매수와 풋 매도는 만기에 <span class="math-inline">\(S_T-K\)</span>를 만든다. 지금 주식을 사면 만기의 주식에 더해 만기 전 배당도 받는다. 복제에서는 그 배당을 받을 부분만큼 별도로 차입해 배당 지급일에 갚고, 행사가 <span class="math-inline">\(K\)</span>에 대한 차입은 만기에 갚는다. 만기 주식에 해당하는 선불 비용이 <span class="math-inline">\(S_0-I\)</span>여서 등식이 성립한다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/05.html#s07">5장 7번</a><a href="lecture/07.html#s17">7장 17번</a><a href="lecture/07.html#s19">7장 19번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p20" data-question="p20" data-type="정오형" data-topic="선도·선물과 헤지" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>정오형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>인도가격이 고정된 계약의 평가</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>공정가격에 매수한 선도의 인도가격 <span class="math-inline">\(K\)</span>는 그대로다. 이후 같은 만기 새 선도의 인도가격이 <span class="math-inline">\(K\)</span>를 넘으면, 기존 매수 계약의 가치는 양수가 된다.</p>
+</div><div class="prep-quiz" data-prep-quiz data-answer="O" hidden>
+      <button type="button" data-pick="O" aria-pressed="false" aria-label="옳다">O</button>
+      <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
+      <span class="prep-feedback" role="status"></span>
+    </div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>O.</strong> 기존 계약으로 만기에 <span class="math-inline">\(K\)</span>에 사고, 지금 맺는 새 선도로 <span class="math-inline">\(F_{t,T}\)</span>에 판다. 두 계약을 함께 두면 만기 현물가격이 소거되어 <span class="math-inline">\(F_{t,T}-K&gt;0\)</span>이 남는다. 새 선도의 초기 가치가 0이므로, 기존 매수의 시점 <span class="math-inline">\(t\)</span> 가치는 그 확정금액의 현재가치다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/01.html#s03">1장 3번</a><a href="lecture/04.html#s27">4장 27번</a><a href="lecture/05.html#s08">5장 8번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p21" data-question="p21" data-type="정오형" data-topic="선도·선물과 헤지" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>정오형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>미결제약정과 거래량의 차이</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>한 참가자가 기존 선물 매수 1계약을 정리하고, 거래 상대는 같은 계약의 매수 포지션을 새로 연다. 이 거래로 거래량과 미결제약정이 각각 1 증가한다.</p>
+</div><div class="prep-quiz" data-prep-quiz data-answer="X" hidden>
+      <button type="button" data-pick="O" aria-pressed="false" aria-label="옳다">O</button>
+      <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
+      <span class="prep-feedback" role="status"></span>
+    </div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>X.</strong> 거래가 1건 체결되어 거래량은 계약 수 기준으로 1 늘어난다. 이미 열린 매수 자리를 새 참가자가 인수하므로 매수·매도 짝의 개수는 그대로다. 미결제약정이 1 늘려면 체결의 양쪽이 모두 새 포지션을 열어야 한다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/03.html#s13">3장 13번</a><a href="lecture/04.html#s11">4장 11번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p22" data-question="p22" data-type="서술형" data-topic="선도·선물과 헤지" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>서술형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>같은 5% 경계에서 위험 순위가 달라지는 경우</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>두 사업의 하위 5% 현금흐름은 각각 90이다. 사업 A는 2% 확률로 70, 3% 확률로 90, 나머지에는 120을 받는다. 사업 B는 2% 확률로 85, 3% 확률로 90, 나머지에는 120을 받는다. 필요한 자금은 100이다. 두 사업의 부족 확률과 최악의 5% 평균 부족액을 비교하고, 어느 수치가 어떤 판단에 도움이 되는지 설명하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>둘 다 100을 밑도는 확률은 5%다. 누적확률이 처음 5%에 도달하는 현금흐름도 90으로 같다. 가장 나쁜 5%에 들어갔을 때, A의 평균 부족액은 <span class="math-inline">\((2/5)(100-70)+(3/5)(100-90)=18\)</span>이고 B는 <span class="math-inline">\((2/5)(100-85)+(3/5)(100-90)=12\)</span>다.</p>
+<p>부족 확률은 목표 예산이 모자랄 <strong>빈도</strong>를, 평균 부족액은 문제가 발생한 구간에서 메워야 할 <strong>규모</strong>를 보여 준다. 이 예처럼 이산분포이면 경계의 확률까지 고려해 정확히 5%를 구성한다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/06.html#s02">6장 2번</a><a href="lecture/06.html#s18">6장 18번</a><a href="lecture/06.html#s22">6장 22번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p23" data-question="p23" data-type="정오형" data-topic="이항모형과 행사" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>정오형</span><span aria-hidden="true">·</span><span>이항모형과 행사</span></p>
+        <h3>할인에 사용하는 실제확률</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>두 상태의 실제 발생확률을 정확히 안다면, 그 확률로 옵션 지급액을 가중평균한 뒤 무위험금리로 할인하는 방식으로 항상 무차익 가격을 구할 수 있다.</p>
+</div><div class="prep-quiz" data-prep-quiz data-answer="X" hidden>
+      <button type="button" data-pick="O" aria-pressed="false" aria-label="옳다">O</button>
+      <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
+      <span class="prep-feedback" role="status"></span>
+    </div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>X.</strong> 실제확률 <span class="math-inline">\(P\)</span>에는 상태가 일어나는 빈도가 들어 있다. 가격은 그 상태에서 받는 1달러의 가치도 반영한다. 무위험금리 하나로 할인하려면 주식과 채권의 가격을 재현하는 위험중립 가중치 <span class="math-inline">\(Q\)</span>를 쓴다. 실제확률을 사용하려면 상태별 할인인자를 곱해 <span class="math-inline">\(E^P[MH]\)</span>로 평가할 수 있다. 특별히 <span class="math-inline">\(P\)</span>와 <span class="math-inline">\(Q\)</span>가 같을 때에는 둘이 일치한다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/09.html#s08">9장 8번</a><a href="lecture/09.html#s10">9장 10번</a><a href="lecture/11.html#s12">11장 12번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p24" data-question="p24" data-type="정오형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="B">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>정오형</span><span aria-hidden="true">·</span><span>Black–Scholes와 Greeks</span></p>
+        <h3>델타 중립이어도 남는 변동성 민감도</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>무배당 Black–Scholes 모형에서 같은 행사가의 콜과 풋을 매수해 현재 델타가 0이 되도록 했다. 다른 입력을 고정하고 두 옵션의 공통 변동성 입력을 올리면 조합의 가치는 상승한다.</p>
+</div><div class="prep-quiz" data-prep-quiz data-answer="O" hidden>
+      <button type="button" data-pick="O" aria-pressed="false" aria-label="옳다">O</button>
+      <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
+      <span class="prep-feedback" role="status"></span>
+    </div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>O.</strong> 델타 중립은 주가의 작은 변화에 대한 1차 반응이 0이라는 뜻이다. 두 매수 옵션의 베가는 각각 <span class="math-inline">\(S\sqrt{\tau}\phi(d_1)&gt;0\)</span>이므로 합이 양수다. 공통 변동성을 1%포인트 올리면 단위 포지션의 가치가 약 <span class="math-inline">\(0.01(\mathcal V_c+\mathcal V_p)\)</span>만큼 오른다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/12.html#s19">12장 19번</a><a href="lecture/12.html#s20">12장 20번</a><a href="lecture/12.html#s23">12장 23번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p25" data-question="p25" data-type="서술형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>서술형</span><span aria-hidden="true">·</span><span>Black–Scholes와 Greeks</span></p>
+        <h3>시간가치와 실제 주가 움직임</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>처음 델타를 0으로 맞춘 short straddle에서 모형상 하루 주가 변화의 표준편차는 약 2였다. 실제 주가는 3 떨어졌다. 이자, 내재변동성 변화와 거래비용을 제외한 근사 손익의 부호를 설명하라. 주가가 3 올랐을 때 답이 달라지는지도 적어라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>델타가 중립일 때 주가의 일차 효과는 상쇄된다. 이자를 빼면 시간 경과 효과와 감마의 실현 손익을 다음처럼 비교한다.</p>
+<div class="equation">\[\Delta\Pi-r\Pi\Delta t
+\approx\tfrac12\Gamma_\Pi[(\Delta S)^2-\sigma_{\mathrm{model}}^2 S^2\Delta t].\]</div>
+<p>실제 제곱변화가 9, 모형의 기준이 4라 차이는 5다. 옵션 두 개를 매도해 <span class="math-inline">\(\Gamma_\Pi&lt;0\)</span>이므로 이자 제외 근사 손익은 음수다. 상승 3도 제곱은 9이므로 같은 효과다. 답안에는 델타 중립이 성립하는 시점과 감마항의 부호를 함께 적는다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/12.html#s18">12장 18번</a><a href="lecture/12.html#s20">12장 20번</a><a href="lecture/12.html#s22">12장 22번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p26" data-question="p26" data-type="계산형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>계산형</span><span aria-hidden="true">·</span><span>Black–Scholes와 Greeks</span></p>
+        <h3>주가와 잔존만기로 델타를 다시 산출</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>무배당 유럽형 콜을 1,000개 매도한다. 주당 행사가와 최초 주가는 모두 100이며 최초 잔존만기는 1년이다. 연속복리 무위험금리는 4%, 변동성은 20%다. 주가는 6개월 뒤 98이며 이때 주식 수량을 다시 맞춘다. 두 시점 모두 <span class="math-inline">\(\Phi(x)\approx0.5+x/\sqrt{2\pi}\)</span>를 쓴다. 주식은 소수점 단위로 거래할 수 있고 거래비용은 생략한다.</p>
+<ol>
+<li>처음과 6개월 뒤의 콜 델타 및 콜가격을 구하고, 주식을 얼마나 사고팔아야 하는지 적어라.</li>
+<li>처음 받은 프리미엄을 현금계정에 넣고 최초 주식을 산다. 중간 날짜의 재조정 직후 현금잔액과 총포지션 가치(주식·현금·매도 옵션 합계)를 구하라. 같은 날짜의 미헤지 가치도 비교하라.</li>
+</ol>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>잔존만기를 처음에는 1, 중간에는 0.5로 넣는다.</p>
+<table>
+<thead>
+<tr>
+<th>시점</th>
+<th align="right"><span class="math-inline">\(d_1\)</span></th>
+<th align="right"><span class="math-inline">\(d_2\)</span></th>
+<th align="right">델타</th>
+<th align="right">콜가격</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>최초</td>
+<td align="right">0.30000</td>
+<td align="right">0.10000</td>
+<td align="right">0.619683</td>
+<td align="right">10.095801</td>
+</tr>
+<tr>
+<td>6개월 뒤</td>
+<td align="right">0.06928</td>
+<td align="right">−0.07214</td>
+<td align="right">0.527638</td>
+<td align="right">5.519696</td>
+</tr>
+</tbody></table>
+<p>주식을 약 619.6827주 샀다가 6개월 뒤 92.0450주를 팔아 527.6377주를 남긴다. 프리미엄을 먼저 반영한 초기 현금잔액은 <span class="math-inline">\(1{,}000(10.095801)-100(619.6827)\approx-51{,}872.47\)</span>이다. 중간에는 그 잔액에 <span class="math-inline">\(e^{0.04(0.5)}\)</span>를 곱한 뒤 주식 매도대금 약 <span class="math-inline">\(92.0450(98)\)</span>을 더한다. 따라서 현금잔액은 <strong>약 −43,899.95</strong>다.</p>
+<p>총가치는 <span class="math-inline">\(98(527.6377)-43{,}899.95-1{,}000(5.519696)\approx\mathbf{2{,}288.85}\)</span>다. 미헤지에서는 프리미엄만 같은 금리로 불려 <span class="math-inline">\(1{,}000(10.095801)e^{0.02}-1{,}000(5.519696)\approx\mathbf{4{,}780.05}\)</span>가 된다. 이 경우에는 주가 하락으로 매도 옵션의 손실의무가 줄어들고, 헤지에 보유한 주식에는 손실이 생겼다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/11.html#s07">11장 7번</a><a href="lecture/11.html#s13">11장 13번</a><a href="lecture/12.html#s04">12장 4번</a><a href="lecture/12.html#s06">12장 6번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p27" data-question="p27" data-type="서술형" data-topic="선도·선물과 헤지" data-assignment="false" data-mock="A">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>서술형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>헤지 이익과 증거금 조달은 다른 날짜에 생긴다</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>항공사가 3개월 뒤 연료를 사기 위해 선물을 매수했다. 첫 달에 연료와 선물가격이 급락했고, 다음 두 달 동안 상승해 최종적으로 처음 예상한 구매비에 가까워졌다. 만기 구매비를 안정시키는 헤지가 첫 달에 청산될 수 있는 이유를 설명하라. 순구매비와 조달 계획을 평가하는 데 필요한 자료를 각각 제시하라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>선물 매수는 가격 급락 직후 정산금을 낸다. 연료 가격 하락으로 절감할 구매비는 실제로 연료를 사는 날에 나타난다. 서로 다른 날짜에 오가는 금액을 상쇄하려면 먼저 정산금을 마련할 수 있어야 한다. 담보가 유지 기준을 밑돌고 추가 현금을 못 내면 예상했던 만기까지 포지션을 유지할 수 없다.</p>
+<p>순구매비에는 최종 현물 구매액, 헤지의 누적 정산손익과 베이시스가 필요하다. 조달 계획에는 날짜별 대금과 정산 잔고, 추가 납입 규칙, 사용 가능한 현금·차입 한도가 필요하다. <strong>채점 기준</strong>은 매수 선물의 손실 방향, 손실과 구매의 시차, 필요한 두 종류의 자료를 서로 연결하는 것이다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/03.html#s20">3장 20번</a><a href="lecture/04.html#s10">4장 10번</a><a href="lecture/04.html#s22">4장 22번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p28" data-question="p28" data-type="계산형" data-topic="선도·선물과 헤지" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>계산형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
+        <h3>비선형 사업에서 최악의 상태가 바뀌는 헤지</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>외화 1단위당 달러 환율과 사업 현금흐름의 세 상태가 아래와 같다. 사업 금액은 백만 달러다. 선도환율은 0.99, 선도 매수 수량 <span class="math-inline">\(Q\)</span>의 단위는 백만 외화이고 매도는 음수다. 선도 손익은 <span class="math-inline">\(Q(S_T-0.99)\)</span>다.</p>
+<table>
+<thead>
+<tr>
+<th align="right">확률</th>
+<th align="right">환율</th>
+<th align="right">사업 현금흐름</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">5%</td>
+<td align="right">0.80</td>
+<td align="right">85</td>
+</tr>
+<tr>
+<td align="right">90%</td>
+<td align="right">1.00</td>
+<td align="right">100</td>
+</tr>
+<tr>
+<td align="right">5%</td>
+<td align="right">1.20</td>
+<td align="right">112</td>
+</tr>
+</tbody></table>
+<ol>
+<li><span class="math-inline">\(Q=-50\)</span>과 <span class="math-inline">\(Q=-70\)</span>일 때 하위 5% 현금흐름을 비교하라.</li>
+<li>모든 상태에서 현금흐름 98 이상을 확보하는 수량이 있는가? 없다면 최대 가능한 하위 5% 현금흐름과 그 수량을 구하라.</li>
+</ol>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>세 상태의 현금흐름은 각각 <span class="math-inline">\(85-0.19Q\)</span>, <span class="math-inline">\(100+0.01Q\)</span>, <span class="math-inline">\(112+0.21Q\)</span>다. 모든 상태의 확률이 5% 이상이므로 하위 5% 경계는 이 셋 중 최솟값이다. <span class="math-inline">\(Q=-50\)</span>에서 <span class="math-inline">\((94.5,99.5,101.5)\)</span>, <span class="math-inline">\(Q=-70\)</span>에서 <span class="math-inline">\((98.3,99.3,97.3)\)</span>이다. 큰 매도를 하면 높은 환율이 오히려 최악의 상태가 된다.</p>
+<p>양끝 상태를 각각 98 이상으로 만들려면 <span class="math-inline">\(Q\le-13/0.19\approx-68.4211\)</span>, <span class="math-inline">\(Q\ge-14/0.21\approx-66.6667\)</span>이 동시에 필요하다. 두 조건을 만족하는 수량은 없다. 한쪽은 <span class="math-inline">\(Q\)</span>가 줄수록 좋아지고 다른 쪽은 나빠지므로, 두 상태가 같은 <span class="math-inline">\(85-0.19Q=112+0.21Q\)</span>에서 이 둘의 최솟값이 최대다. 따라서 <strong><span class="math-inline">\(Q=-67.5\)</span></strong>, 하위 5%는 <strong>97.825</strong>다. 이때 중간 상태는 99.325여서 새 제약이 되지 않는다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/06.html#s15">6장 15번</a><a href="lecture/06.html#s18">6장 18번</a><a href="lecture/06.html#s20">6장 20번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p29" data-question="p29" data-type="서술형" data-topic="옵션 전략과 무차익" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>서술형</span><span aria-hidden="true">·</span><span>옵션 전략과 무차익</span></p>
+        <h3>전략 이름과 계약 조건이 어긋날 때</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>어떤 거래는 행사가 110인 콜과 행사가 90인 풋을 함께 사면서 straddle이라고 부른다. 다른 거래는 주식 공매도에 풋 매수를 더해 주가 상승 때의 손실을 제한한다고 설명한다. 두 거래의 실제 지급액을 행사 구간별로 쓰고, 각 설명에서 바로잡을 점을 찾아라.</p>
+</div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>첫 거래의 만기 지급액은 <span class="math-inline">\(S_T&lt;90\)</span>에서 <span class="math-inline">\(90-S_T\)</span>, <span class="math-inline">\(90\leq S_T\leq110\)</span>에서 0, <span class="math-inline">\(S_T&gt;110\)</span>에서 <span class="math-inline">\(S_T-110\)</span>이다. 서로 다른 행사가 사이에 두 옵션의 지급액이 모두 0인 구간이 있으므로 <strong>long strangle</strong>이다. 같은 행사가를 쓰는 straddle에서는 이 구간이 한 점으로 좁아진다.</p>
+<p>주식 1주 공매도와 풋 1개 매수의 만기 순지급액은 <span class="math-inline">\(-S_T+(K-S_T)^+\)</span>다. 주가가 <span class="math-inline">\(K\)</span>를 넘으면 풋 지급액은 0이고 <span class="math-inline">\(-S_T\)</span>의 기울기 −1이 그대로 남는다. 주가 상승 때의 손실을 제한하려면 공매도에 <strong>콜 매수</strong>를 더한다. 지급액 <span class="math-inline">\(-S_T+(S_T-K)^+=-\min(S_T,K)\)</span>는 <span class="math-inline">\(S_T\geq K\)</span>에서 일정하다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/08.html#s09">8장 9번</a><a href="lecture/08.html#s24">8장 24번</a><a href="lecture/08.html#s27">8장 27번</a></nav>
+      </div></details>
+    </article><article class="prep-question" id="question-p30" data-question="p30" data-type="정오형" data-topic="옵션 전략과 무차익" data-assignment="false" data-mock="-">
+      <header class="prep-question-head">
+        <div><p class="prep-meta"><span>정오형</span><span aria-hidden="true">·</span><span>옵션 전략과 무차익</span></p>
+        <h3>DLF의 높은 쿠폰과 손실 기울기</h3></div>
+        <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
+      </header>
+      <div class="explanation prep-prompt"><p>기준 금리 미달분에 손실 배수를 곱해 상환액에서 차감하는 DLF가 있다. 상환액이 아직 양수인 손실 구간에서 손실 배수가 커지면, 같은 1%포인트 금리 하락에도 상환액은 더 많이 줄어든다.</p>
+</div><div class="prep-quiz" data-prep-quiz data-answer="O" hidden>
+      <button type="button" data-pick="O" aria-pressed="false" aria-label="옳다">O</button>
+      <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
+      <span class="prep-feedback" role="status"></span>
+    </div>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>O.</strong> 원금 <span class="math-inline">\(N\)</span>, 손실 배수 <span class="math-inline">\(\lambda\)</span>일 때 기준 아래 구간의 상환액 기울기는 <span class="math-inline">\(N\lambda\)</span>다. 금리가 0.01 내릴 때 상환액 감소는 <span class="math-inline">\(0.01N\lambda\)</span>다. 쿠폰율은 상환액의 높이를, 손실 배수는 기울기를 바꾼다. 계약의 상환액이 이미 하한 0에 도달한 뒤에는 같은 감소식을 적용하지 않는다.</p>
+
+        <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/02.html#s09">2장 9번</a><a href="lecture/03.html#s31">3장 31번</a><a href="lecture/03.html#s32">3장 32번</a></nav>
+      </div></details>
+    </article></div>
+      <p class="prep-empty" data-prep-empty hidden>이 조건에 맞는 문제가 없습니다. 다른 묶음이나 유형을 골라 보세요.</p>
+    </section>
+  </main><footer class="site-footer">주식, 채권, 파생금융상품 3: 실증</footer><dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">강의 내용과 기말 대비 문제를 검색합니다. Esc로 닫기</p></div></dialog><script src="assets/search-index.js"></script><script src="assets/site.js"></script><script src="assets/final-prep.js"></script></body></html>
