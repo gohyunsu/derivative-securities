@@ -90,6 +90,7 @@ for (const [index, question] of finalQuestions.entries()) {
   const [article, id] = renderedQuestions[index];
   if (id !== question.id || practiceSearch.get('final.html#question-' + id) !== question.title ||
       !article.includes('<details class="prep-solution">') ||
+      !article.includes('data-mock="' + question.mock + '"') ||
       (question.type === '정오형' && !article.includes('data-answer="' + question.answer + '"'))) {
     throw new Error('Incorrect final practice markup for ' + question.id);
   }
@@ -101,9 +102,11 @@ for (const [index, question] of finalQuestions.entries()) {
   }
 }
 for (const key of ['A', 'B']) {
-  const types = new Set(finalQuestions.filter(question => question.mock === key).map(question => question.type));
-  if (!['계산형', '정오형', '서술형'].every(type => types.has(type))) {
-    throw new Error('Mock exam ' + key + ' is missing a practice format');
+  const mockQuestions = finalQuestions.filter(question => question.mock === key);
+  const requiredTypes = ['계산형', '정오형', '서술형'];
+  if (mockQuestions.length !== 9 ||
+      !requiredTypes.every(type => mockQuestions.filter(question => question.type === type).length === 3)) {
+    throw new Error('Mock exam ' + key + ' must have three questions of each of the three practice formats');
   }
 }
 console.log('Verified ' + finalQuestions.length + ' final practice questions, search entries, and lecture links.');

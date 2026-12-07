@@ -88,7 +88,7 @@ export function renderFinalPrep(questions, htmlWithMath, esc) {
         <label>주제<select name="topic"><option value="all">모든 주제</option>${optionList(topics)}</select></label>
         <label class="prep-review-filter"><input type="checkbox" name="review"> 표시한 문제만</label>
       </form>
-      <p class="prep-mock-note" data-prep-mock-note hidden>60분을 기준으로 끝까지 풀고 채점하세요. 정오형에도 근거를 한 문장 쓰고, 계산형에는 부호와 단위를 남겨 보세요.</p>
+      <p class="prep-mock-note" data-prep-mock-note hidden>계산형·정오형·서술형 각 3문제입니다. 계산형에서는 식의 가정과 단위를 적고, 정오형과 서술형에서는 판단 근거를 현금흐름이나 위험의 변화와 연결해 보세요.</p>
       <div class="prep-questions">${cards}</div>
       <p class="prep-empty" data-prep-empty hidden>이 조건에 맞는 문제가 없습니다. 다른 묶음이나 유형을 골라 보세요.</p>
     </section>
