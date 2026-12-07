@@ -73,11 +73,11 @@ export function renderFinalPrep(questions, htmlWithMath, esc) {
       </nav>
     </header>
     <section class="prep-patterns" aria-labelledby="patterns-heading">
-      <h2 id="patterns-heading">기출과 과제에서 연습할 세 가지</h2>
+      <h2 id="patterns-heading">기출에서 자주 쓰는 풀이</h2>
       <dl>
-        <div><dt>현금흐름을 날짜별로 적기</dt><dd>과제와 2023년 기말 유형을 바탕으로 정산일과 보관비 지급일을 표시한다. 반대 포지션을 더했을 때 언제 얼마가 남는지 확인한다.</dd></div>
-        <div><dt>상태별 지급액에서 가격 구하기</dt><dd>2023년의 현금배당·조기행사와 2024년의 정책 사건을 연습한다. 각 상태에서 행사할지 먼저 판단하고 지급액을 위험중립 확률로 가중한다.</dd></div>
-        <div><dt>델타를 거래 수량으로 바꾸기</dt><dd>두 해 모두 델타와 감마를 다뤘다. 델타가 0이 되게 행사가나 주식 수량을 정하고, 수량을 다시 맞출 때 차입·예금 잔액도 계산한다.</dd></div>
+        <div><dt>현금흐름을 날짜별로 적기</dt><dd>일일손익을 증거금 잔고에 반영하고, 선물 만기를 바꿀 때 수량을 확인한다. <a href="#question-p40">지수선물 정산</a> · <a href="#question-p31">롤오버</a></dd></div>
+        <div><dt>상태별 지급액을 가격에 연결하기</dt><dd>이항나무에서 한 단계마다 두 지급액을 가중한다. 일부 노드 가격을 알면 반대로 지급액을 구할 수 있다. <a href="#question-p32">노드 가격 역산</a> · <a href="#question-p07">배당과 조기행사</a></dd></div>
+        <div><dt>위험을 거래 수량으로 바꾸기</dt><dd>어떤 가격에서 보호가 시작되는지 정하고, 선물이나 옵션을 몇 계약 거래할지 계산한다. <a href="#question-p34">지수 풋 보험</a> · <a href="#question-p35">베타 헤지</a> · <a href="#question-p26">델타 재조정</a></dd></div>
       </dl>
     </section>
     <section id="practice" aria-labelledby="practice-heading">

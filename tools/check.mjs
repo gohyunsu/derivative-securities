@@ -18,6 +18,7 @@ const chapters = [
   ['12-option-greeks-and-hedging.md', 25],
 ];
 let total = 0;
+const lecturePracticeLinks = new Map();
 const clarificationSource = fs.readFileSync(path.join(root, 'content', 'clarifications.md'), 'utf8');
 const clarificationIds = [...clarificationSource.matchAll(/^## (\d{2}-\d{2})$/gm)].map(m => m[1]);
 const questionSummaries = new Map([...clarificationSource.matchAll(/^## (\d{2}-\d{2})\r?\n<details><summary>(.*?)<\/summary>/gm)]
@@ -55,6 +56,7 @@ for (const [file, expected] of chapters) {
     throw new Error(`Missing lecture page: ${id}`);
   }
   const html = fs.readFileSync(lecturePage, 'utf8');
+  lecturePracticeLinks.set(id, [...html.matchAll(/href="\.\.\/final\.html(#question-[^"]+)"/g)].map(m => m[1]));
   if (!html.includes('class="chapter-flow"') || /study-guide\.pdf|PDF 가이드/.test(html)) {
     throw new Error(`Missing chapter flow or outdated PDF link: ${id}`);
   }
@@ -76,6 +78,13 @@ const practiceSearch = new Map(searchItems.filter(item => item.href).map(item =>
 const renderedQuestions = [...finalHtml.matchAll(/<article class="prep-question" id="question-([ap]\d{2})"[\s\S]*?<\/article>/g)];
 if (renderedQuestions.length !== finalQuestions.length || practiceSearch.size !== finalQuestions.length) {
   throw new Error('Practice questions are missing from the final page or search');
+}
+const practiceAnchors = new Set(renderedQuestions.map(([, id]) => '#question-' + id));
+lecturePracticeLinks.set('final', [...finalHtml.matchAll(/href="(#question-[^"]+)"/g)].map(m => m[1]));
+for (const [page, anchors] of lecturePracticeLinks) {
+  for (const anchor of anchors) {
+    if (!practiceAnchors.has(anchor)) throw new Error('Broken practice link on ' + page + ': ' + anchor);
+  }
 }
 for (const [index, question] of finalQuestions.entries()) {
   const [article, id] = renderedQuestions[index];
