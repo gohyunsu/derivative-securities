@@ -83,7 +83,7 @@
 
         <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/03.html#s09">3장 9번</a><a href="lecture/06.html#s24">6장 24번</a></nav>
       </div></details>
-    </article><article class="prep-question" id="question-a03" data-question="a03" data-type="서술형" data-topic="선도·선물과 헤지" data-assignment="true" data-mock="A">
+    </article><article class="prep-question" id="question-a03" data-question="a03" data-type="서술형" data-topic="선도·선물과 헤지" data-assignment="true" data-mock="-">
       <header class="prep-question-head">
         <div><p class="prep-meta"><strong>과제 응용</strong><span aria-hidden="true">·</span><span>서술형</span><span aria-hidden="true">·</span><span>선도·선물과 헤지</span></p>
         <h3>양쪽 손익의 합이 0이어도 거래가 생기는 이유</h3></div>
@@ -227,7 +227,7 @@
       <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
       <span class="prep-feedback" role="status"></span>
     </div>
-      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>X.</strong> 같은 수량 단위에서 판매 헤지의 순가격 변화는 <span class="math-inline">\(\Delta S-h\Delta F\)</span>다. 현물과 선물의 가격변화가 항상 같다고 가정하면 <span class="math-inline">\(h=1\)</span>에서는 두 변화가 정확히 상쇄된다. <span class="math-inline">\(h=1.25\)</span>에서는 <span class="math-inline">\(-0.25\Delta S\)</span>가 남으므로 현물가격에 변동이 있는 한 분산이 더 크다. 이번처럼 가격이 내린 경로에서 선물을 더 많이 팔면 판매 실적이 좋아질 수 있어도, 헤지의 분산은 가격이 오르는 경우까지 합친 분포에서 결정된다.</p>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>X.</strong> 현물 판매량 1단위당 선물을 <span class="math-inline">\(h\)</span>단위 매도하면 판매가격 변화 <span class="math-inline">\(\Delta S\)</span>와 선물손익 <span class="math-inline">\(-h\Delta F\)</span>를 합쳐 <span class="math-inline">\(\Delta S-h\Delta F\)</span>를 얻는다. 현물과 선물의 가격변화가 항상 같은 시장을 예로 들면 <span class="math-inline">\(h=1\)</span>에서 두 변화가 정확히 상쇄된다. <span class="math-inline">\(h=1.25\)</span>에서는 <span class="math-inline">\(-0.25\Delta S\)</span>가 남아 가격 상승기에 손실이 생기고 하락기에 이익이 생긴다. 따라서 현물가격이 변동하면 분산은 0에서 <span class="math-inline">\(0.25^2\operatorname{Var}(\Delta S)\)</span>로 커진다.</p>
 
         <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/03.html#s09">3장 9번</a><a href="lecture/06.html#s03">6장 3번</a><a href="lecture/06.html#s24">6장 24번</a></nav>
       </div></details>
@@ -343,7 +343,7 @@ p=e^{-0.02}(1-q)20\approx10.0708.\]</div>
       </header>
       <div class="explanation prep-prompt"><p>한 기간의 무위험 수익률이 0%다. 시장 안정화 조치가 시행되면 주가는 1.8% 오르고, 없으면 1.1% 내린다. 이 두 상태에서 주식과 무위험채권을 거래할 수 있으며 배당은 없다. 데이터로 추정한 실제 시행 확률은 28%다. 위험중립 가중치를 구하고, 실제확률과의 차이 및 실제 기대수익률의 뜻을 설명하라.</p>
 </div>
-      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>무위험 수익률이 0이고 중간 배당이 없으므로, 위험중립 가중치로 계산한 만기 주가가 오늘 주가와 같아야 한다. 양변을 오늘 주가로 나누면 <span class="math-inline">\(q(1.018)+(1-q)(0.989)=1\)</span>이다. 따라서 <span class="math-inline">\(q=0.011/0.029\approx37.93\%\)</span>다. 이 값은 실제확률 28%보다 약 9.93%포인트 높다. 두 숫자의 차이에는 상태별 현금흐름에 붙는 위험 보상이 반영될 수 있다.</p>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>무위험 수익률이 0이고 중간 배당이 없으므로, 위험중립 가중치로 계산한 만기 주가가 오늘 주가와 같아야 한다. 양변을 오늘 주가로 나누면 <span class="math-inline">\(q(1.018)+(1-q)(0.989)=1\)</span>이다. 따라서 <span class="math-inline">\(q=0.011/0.029\approx37.93\%\)</span>다. 실제확률 28%보다 약 9.93%포인트 높다는 것은 이 모형에서 조치 시행 시의 지급액에 발생 빈도보다 큰 가격 가중치가 붙는다는 뜻이다.</p>
 <p>실제확률 28%를 써서 예측한 주식 수익률은 <span class="math-inline">\(0.28(0.018)-0.72(0.011)=-0.00288\)</span>, 즉 <strong>−0.288%</strong>다. 무위험 수익률이 0이므로 이 값이 모형에서 예상하는 실제 초과수익이다. 위험중립 가중치는 주식과 채권의 현재가치를 재현하는 데 쓰고, 실제확률은 예상 수익률을 구할 때 쓴다.</p>
 
         <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/09.html#s08">9장 8번</a><a href="lecture/09.html#s10">9장 10번</a><a href="lecture/11.html#s12">11장 12번</a></nav>
@@ -546,27 +546,27 @@ K_cK_p=S^2e^{2(r+\sigma^2/2)\tau}.\]</div>
       </header>
       <div class="explanation prep-prompt"><p>무배당 Black–Scholes 모형에서 실제 주가 drift가 <span class="math-inline">\(\mu\)</span>라고 하자. 옵션 1개 매수에 주식과 현금계정을 사용해 순간의 주가 충격을 상쇄하는 방법을 설명하라. 자기금융 가정에서 옵션의 PDE를 전개하고, <span class="math-inline">\(\mu\)</span>와 <span class="math-inline">\(\sigma\)</span>가 각각 어떻게 처리되는지 설명하라.</p>
 </div>
-      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>배당과 거래비용이 없고, 주식을 연속해서 거래하며 일정한 무위험금리 <span class="math-inline">\(r\)</span>로 차입과 운용을 할 수 있다고 하자. 주식의 확산항이 <span class="math-inline">\(\sigma S\,dW\)</span>이면 Itô 공식에서 옵션의 확산항은 <span class="math-inline">\(\sigma SV_S\,dW\)</span>다. 옵션 매수에 주식 <span class="math-inline">\(-V_S\)</span>주를 결합하면 순간 충격이 상쇄된다. 반대로 같은 충격을 <strong>복제</strong>하는 거래는 주식 <span class="math-inline">\(V_S\)</span>주를 보유하고, 현재 가치를 옵션과 같게 만드는 현금 <span class="math-inline">\(B=V-SV_S\)</span>를 더한다.</p>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>배당과 거래비용이 없고, 주식을 연속해서 거래하며 일정한 무위험금리 <span class="math-inline">\(r\)</span>로 차입과 운용을 할 수 있다고 하자. 주가가 <span class="math-inline">\(dS=\mu S\,dt+\sigma S\,dW\)</span>를 따르고 옵션가격이 <span class="math-inline">\(V(t,S)\)</span>이면, Itô 공식에서 옵션의 확산항은 <span class="math-inline">\(\sigma SV_S\,dW\)</span>다. 옵션을 한 개 사고 주식 <span class="math-inline">\(V_S\)</span>주만큼 반대 포지션을 취하면 이 충격이 상쇄된다. 옵션을 <strong>복제</strong>할 때는 주식 <span class="math-inline">\(V_S\)</span>주를 보유하고, 현재 가치를 옵션과 같게 맞추는 현금 <span class="math-inline">\(B=V-SV_S\)</span>를 더한다.</p>
 <p>복제 포트폴리오에서 수량 조정에 쓴 돈은 현금계정에서 빠지고 매도대금은 같은 계정에 들어간다. 이 자기금융 조건에서 복제 가치의 변화는 <span class="math-inline">\(V_S\,dS+rB\,dt\)</span>다. 옵션의 Itô 전개에서 <span class="math-inline">\(dt\)</span>의 계수를 복제의 <span class="math-inline">\(dt\)</span> 계수와 같게 놓는다.</p>
 <div class="equation">\[V_t+\mu SV_S+\tfrac12\sigma^2S^2V_{SS}
 =\mu SV_S+r(V-SV_S).\]</div>
-<p>양쪽에서 주가 일차 노출 <span class="math-inline">\(\mu SV_S\)</span>가 지워져 <span class="math-inline">\(V_t+\tfrac12\sigma^2S^2V_{SS}+rSV_S-rV=0\)</span>을 얻는다. 주식 수량을 맞추면 주식의 기대수익에 대한 일차 노출도 함께 사라진다. 옵션가격이 주가에 따라 굽어 있으므로 주가 변화의 제곱에서 오는 효과는 남는다. 이 곡률항에 변동성 <span class="math-inline">\(\sigma\)</span>가 들어간다.</p>
+<p>양쪽에서 <span class="math-inline">\(\mu SV_S\)</span>가 지워져 <span class="math-inline">\(V_t+\tfrac12\sigma^2S^2V_{SS}+rSV_S-rV=0\)</span>을 얻는다. 옵션과 복제 포트폴리오가 같은 수량만큼 주가에 일차적으로 노출되므로, 주식의 실제 기대수익률을 몰라도 옵션가격을 구할 수 있다. 주식은 가격이 1원 움직일 때 가치가 일정하게 변하지만, 옵션에는 주가에 따라 델타가 달라지는 효과가 있다. 이 곡률항에 변동성 <span class="math-inline">\(\sigma\)</span>가 들어간다.</p>
 
         <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/10.html#s10">10장 10번</a><a href="lecture/10.html#s11">10장 11번</a><a href="lecture/10.html#s12">10장 12번</a></nav>
       </div></details>
-    </article><article class="prep-question" id="question-p18" data-question="p18" data-type="정오형" data-topic="이항모형과 행사" data-assignment="false" data-mock="-">
+    </article><article class="prep-question" id="question-p18" data-question="p18" data-type="정오형" data-topic="이항모형과 행사" data-assignment="false" data-mock="A">
       <header class="prep-question-head">
         <div><p class="prep-meta"><span>정오형</span><span aria-hidden="true">·</span><span>이항모형과 행사</span></p>
         <h3>내가격 미국형 콜과 즉시 행사</h3></div>
         <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
       </header>
-      <div class="explanation prep-prompt"><p>무배당 주식의 미국형 콜에서 금리가 양수이고 잔존만기가 남아 있다. 주가가 행사가를 넘으면 즉시 행사하는 편이 계속 보유하는 것보다 유리하다.</p>
+      <div class="explanation prep-prompt"><p>무배당 주식의 미국형 콜이 있고, 행사가 <span class="math-inline">\(K\)</span>, 잔존만기 <span class="math-inline">\(T\)</span>, 연속복리 무위험금리 <span class="math-inline">\(r\)</span>은 모두 양수다. 차입과 공매도에 제약이 없고 거래비용은 없다. 주가가 행사가를 넘으면 즉시 행사하는 편이 계속 보유하는 것보다 유리하다.</p>
 </div><div class="prep-quiz" data-prep-quiz data-answer="X" hidden>
       <button type="button" data-pick="O" aria-pressed="false" aria-label="옳다">O</button>
       <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
       <span class="prep-feedback" role="status"></span>
     </div>
-      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>X.</strong> 유럽형 콜의 하한은 <span class="math-inline">\(S_0-Ke^{-rT}\)</span>이고, <span class="math-inline">\(r&gt;0\)</span>에서 이 값은 즉시 행사액 <span class="math-inline">\(S_0-K\)</span>보다 크다. 미국형의 계속 보유가치는 적어도 만기까지 기다리는 유럽형의 가치에 해당한다. 일찍 행사하면 <span class="math-inline">\(K\)</span>를 미리 내고 하락 때 행사를 포기할 선택도 잃는다. 배당이 있는 경우에는 배당 수취의 가치가 조기행사 판단에 추가된다.</p>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>X.</strong> 같은 행사가·만기의 유럽형 콜과 풋에 무배당 put–call parity를 적용하면 <span class="math-inline">\(c=S_0-Ke^{-rT}+p\)</span>다. 풋 가격 <span class="math-inline">\(p\)</span>는 음수가 될 수 없고 금리가 양수이므로, 만기까지 기다리는 콜의 가치 <span class="math-inline">\(c\)</span>가 즉시 행사액 <span class="math-inline">\(S_0-K\)</span>보다 크다. 미국형 콜 보유자도 만기까지 기다릴 수 있다. 기다리면 행사가 지급을 늦추고, 만기에 주가가 떨어지면 매수를 포기할 수 있다. 배당이 있으면 조기행사로 배당을 받을 수 있으므로 비교에 배당의 가치도 들어간다.</p>
 
         <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/07.html#s15">7장 15번</a><a href="lecture/07.html#s20">7장 20번</a><a href="lecture/09.html#s22">9장 22번</a></nav>
       </div></details>
@@ -582,7 +582,7 @@ K_cK_p=S^2e^{2(r+\sigma^2/2)\tau}.\]</div>
       <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
       <span class="prep-feedback" role="status"></span>
     </div>
-      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>O.</strong> 유럽형 콜을 사고 풋을 팔면 만기에는 <span class="math-inline">\(S_T-K\)</span>를 받고, 만기 전 배당은 받지 않는다. 주식으로 이를 복제할 때는 확정 배당의 현재가치 <span class="math-inline">\(I\)</span>를 별도로 빌리고, 배당을 받는 날 그 돈으로 갚는다. 그러면 배당 순현금흐름이 0이고 오늘 비용은 <span class="math-inline">\(S_0-I\)</span>다. 여기에 만기에 <span class="math-inline">\(K\)</span>를 갚는 차입을 더하면 옵션 조합과 같은 만기 지급액을 얻는다. 배당을 빼는 항은 바로 <strong>만기 주식만 확보하는 비용</strong>을 계산하기 위해 들어간다.</p>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>O.</strong> 유럽형 콜을 사고 풋을 팔면 중간 현금흐름 없이 만기에 <span class="math-inline">\(S_T-K\)</span>를 받는다. 주식으로 이를 복제할 때는 확정 배당의 현재가치 <span class="math-inline">\(I\)</span>를 빌리고, 배당을 받는 날 그 돈으로 상환한다. 오늘 <span class="math-inline">\(S_0-I\)</span>를 써서 만기 주식만 확보한 셈이다. 여기에 오늘 <span class="math-inline">\(Ke^{-rT}\)</span>를 더 빌려 만기에 <span class="math-inline">\(K\)</span>를 갚으면 옵션 조합과 모든 날짜의 현금흐름이 같아진다. 무차익 조건에서 두 거래의 오늘 가격도 같아야 하므로 <span class="math-inline">\(c-p=S_0-I-Ke^{-rT}\)</span>다.</p>
 
         <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/05.html#s07">5장 7번</a><a href="lecture/07.html#s17">7장 17번</a><a href="lecture/07.html#s19">7장 19번</a></nav>
       </div></details>
@@ -647,7 +647,7 @@ K_cK_p=S^2e^{2(r+\sigma^2/2)\tau}.\]</div>
 
         <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/09.html#s08">9장 8번</a><a href="lecture/09.html#s10">9장 10번</a><a href="lecture/11.html#s12">11장 12번</a></nav>
       </div></details>
-    </article><article class="prep-question" id="question-p24" data-question="p24" data-type="정오형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="A">
+    </article><article class="prep-question" id="question-p24" data-question="p24" data-type="정오형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="-">
       <header class="prep-question-head">
         <div><p class="prep-meta"><span>정오형</span><span aria-hidden="true">·</span><span>Black–Scholes와 Greeks</span></p>
         <h3>델타 중립이어도 남는 변동성 민감도</h3></div>
@@ -663,18 +663,18 @@ K_cK_p=S^2e^{2(r+\sigma^2/2)\tau}.\]</div>
 
         <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/12.html#s19">12장 19번</a><a href="lecture/12.html#s20">12장 20번</a><a href="lecture/12.html#s23">12장 23번</a></nav>
       </div></details>
-    </article><article class="prep-question" id="question-p25" data-question="p25" data-type="서술형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="-">
+    </article><article class="prep-question" id="question-p25" data-question="p25" data-type="서술형" data-topic="Black–Scholes와 Greeks" data-assignment="false" data-mock="A">
       <header class="prep-question-head">
         <div><p class="prep-meta"><span>서술형</span><span aria-hidden="true">·</span><span>Black–Scholes와 Greeks</span></p>
         <h3>시간가치와 실제 주가 움직임</h3></div>
         <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
       </header>
-      <div class="explanation prep-prompt"><p>처음 델타를 0으로 맞춘 short straddle에서 모형상 하루 주가 변화의 표준편차는 약 2였다. 실제 주가는 3 떨어졌다. 이자, 내재변동성 변화와 거래비용을 제외한 근사 손익의 부호를 설명하라. 주가가 3 올랐을 때 답이 달라지는지도 적어라.</p>
+      <div class="explanation prep-prompt"><p>무배당 Black–Scholes 모형에서 short straddle을 만들고 주식으로 최초 델타를 0에 맞춘다. 모형상 하루 주가 변화의 표준편차는 약 2였지만 실제 주가는 3 떨어졌다. 하루 중 주식 수량을 다시 조정하지 않고 내재변동성과 거래비용의 영향은 생략한다. 무위험 이자를 제외한 근사 손익의 부호를 설명하라. 주가가 3 올랐을 때의 결과도 설명하라.</p>
 </div>
-      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>델타가 중립일 때 주가의 일차 효과는 상쇄된다. 이자를 빼면 시간 경과 효과와 감마의 실현 손익을 다음처럼 비교한다.</p>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>처음에는 전체 포지션 <span class="math-inline">\(\Pi\)</span>의 델타 <span class="math-inline">\(\Pi_S\)</span>가 0이므로 하루 손익의 주가 일차항은 빠진다. 주식과 현금계정에는 감마가 없어서 <span class="math-inline">\(\Gamma_\Pi\)</span>는 두 옵션 매도 포지션의 감마 합계다. Black–Scholes PDE는 옵션, 주식, 현금계정에 각각 성립하고 식이 선형이므로, 세 포지션을 합친 <span class="math-inline">\(\Pi\)</span>에도 성립한다. <span class="math-inline">\(\Pi_S=0\)</span>을 대입하면 시간 경과 효과에서 무위험 이자를 뺀 값이 <span class="math-inline">\((\Pi_t-r\Pi)\Delta t=-\tfrac12\Gamma_\Pi\sigma_{\mathrm{model}}^2S^2\Delta t\)</span>다. 여기에 실제 주가 변화의 감마 손익 <span class="math-inline">\(\tfrac12\Gamma_\Pi(\Delta S)^2\)</span>를 더한다.</p>
 <div class="equation">\[\Delta\Pi-r\Pi\Delta t
 \approx\tfrac12\Gamma_\Pi[(\Delta S)^2-\sigma_{\mathrm{model}}^2 S^2\Delta t].\]</div>
-<p>실제 제곱변화가 9, 모형의 기준이 4라 차이는 5다. 옵션 두 개를 매도해 <span class="math-inline">\(\Gamma_\Pi&lt;0\)</span>이므로 이자 제외 근사 손익은 음수다. 상승 3도 제곱은 9이므로 같은 효과다. 답안에는 델타 중립이 성립하는 시점과 감마항의 부호를 함께 적는다.</p>
+<p>실제 제곱변화는 <span class="math-inline">\(3^2=9\)</span>, 모형이 반영한 하루 분산은 약 <span class="math-inline">\(2^2=4\)</span>다. 매도 포지션의 감마가 음수이므로, 실제 움직임으로 잃는 금액이 하루의 시간 경과로 얻는 금액을 웃돈다. 주가가 3 올라도 제곱값이 같아 이 근사에서는 손실이 같다.</p>
 
         <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/12.html#s18">12장 18번</a><a href="lecture/12.html#s20">12장 20번</a><a href="lecture/12.html#s22">12장 22번</a></nav>
       </div></details>
@@ -831,13 +831,13 @@ K_cK_p=S^2e^{2(r+\sigma^2/2)\tau}.\]</div>
         <h3>중간 노드 가격에서 만기 지급액을 역산</h3></div>
         <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
       </header>
-      <div class="explanation prep-prompt"><p>두 단계 이항모형의 주가 배수는 상승 시 1.20, 하락 시 0.95다. 한 단계 무위험 성장배수는 1.05이고 주식은 배당을 지급하지 않는다. 한 파생계약의 오늘 가치는 4, 첫 하락 노드에서의 가치는 6이다. 한 번씩 상승·하락한 만기 노드의 지급액은 3이다.</p>
+      <div class="explanation prep-prompt"><p>두 단계 이항모형의 주가 배수는 상승 시 1.20, 하락 시 0.95다. 주식은 배당을 지급하지 않고, 무위험 차입·운용의 한 단계 성장배수는 1.05다. 중간 지급이나 조기행사가 없는 파생계약의 오늘 가치는 4, 첫 하락 노드에서의 가치는 6이다. 한 번씩 상승·하락한 만기 노드의 지급액은 3이다.</p>
 <ol>
 <li>위험중립 상승 가중치, 첫 상승 노드에서의 가치, 두 극단 노드의 만기 지급액을 구하라.</li>
 <li>주가 하락을 경기 악화로 해석한다면 이 지급 구조는 어떤 투자자에게 가치가 있는가?</li>
 </ol>
 </div>
-      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>배당이 없고 무위험 성장배수 1.05가 하락·상승 배수 사이에 있다. 주가를 위험중립 가중치로 평균하면 무위험금리만큼 불어난 가격이 되어야 하므로 <span class="math-inline">\(1.05=1.20q+0.95(1-q)\)</span>이고, <span class="math-inline">\(q=0.4\)</span>다. 같은 가중치로 계약도 평가한다. <span class="math-inline">\(V_u\)</span>를 첫 상승 노드의 가치라고 하면, 오늘 가격을 한 단계 불린 값과 다음 두 노드 가치의 가중평균을 같게 놓는다.</p>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>배당이 없고 무위험 성장배수 1.05가 두 주가 배수 사이에 있다. 기대 주가가 무위험금리만큼 불어나게 하는 위험중립 상승 가중치는 <span class="math-inline">\(1.05=1.20q+0.95(1-q)\)</span>에서 <span class="math-inline">\(q=0.4\)</span>다. 각 노드에서 주식과 채권으로 다음 두 상태의 지급액을 복제할 수 있으므로, 같은 가중치로 계약도 평가한다. 중간 지급이 없을 때 오늘 가격을 한 단계 불린 값과 첫 상승·하락 노드 가치의 가중평균을 같게 놓는다.</p>
 <div class="equation">\[1.05(4)=0.4V_u+0.6(6)
 \quad\Longrightarrow\quad V_u=1.5.\]</div>
 <p>이제 중간 노드의 가치를 한 단계 불려 만기 지급액을 찾는다. 중간 만기 지급액 3은 상승 노드에서는 다음 단계 하락으로, 하락 노드에서는 다음 단계 상승으로 도달한다. 그래서 두 방정식에서 3에 붙는 가중치가 다르다.</p>
@@ -889,7 +889,8 @@ p&amp;=940e^{-0.05}\Phi(-d_2)-1000e^{-0.02}\Phi(-d_1)
 \approx39.33854.
 \end{aligned}\]</div>
 <p>총 프리미엄은 약 <strong>393,385달러</strong>다. 만기 주식과 풋 지급액의 합은 <span class="math-inline">\(10{,}000[S_T+(940-S_T)^+]=10{,}000\max(S_T,940)\)</span>이므로 하한은 <strong>940만 달러</strong>다. 예를 들어 만기 지수가 870이면 주식은 870만 달러, 풋은 70만 달러를 지급한다. 보험료를 포함해 만기 손익을 평가하려면 처음 낸 보험료의 만기 환산액도 차감한다.</p>
-<p><span class="math-inline">\(\max(S_T,940)=940+(S_T-940)^+\)</span>이므로 콜 200계약을 사고, 만기 940만 달러를 받는 채권을 산다. 두 비용은 각각 약 1,253,816달러와 8,941,557달러이며, 반올림 전 합계는 <strong>약 10,195,372달러</strong>다. 주식·풋 포지션의 오늘 비용은 약 10,393,385달러다. 두 비용의 차이 약 198,013달러에는 원래 포지션에서 만기 전에 받을 배당의 가치가 반영되어 있다. Parity에서 이 차이는 <span class="math-inline">\(10{,}000S_0(1-e^{-qT})\)</span>이다.</p>
+<p><span class="math-inline">\(\max(S_T,940)=940+(S_T-940)^+\)</span>이므로 콜 200계약과 만기 940만 달러를 받는 채권으로 같은 만기 지급액을 만들 수 있다. Put–call parity에서 포인트당 콜 가격은 <span class="math-inline">\(c=p+1{,}000e^{-0.02}-940e^{-0.05}\)</span>다. 따라서 콜 비용은 <span class="math-inline">\(10{,}000c\approx1{,}253{,}816\)</span>달러, 채권 비용은 <span class="math-inline">\(9{,}400{,}000e^{-0.05}\approx8{,}941{,}557\)</span>달러다. 반올림 전 두 값을 더하면 <strong>약 10,195,372달러</strong>다.</p>
+<p>주식·풋 포지션의 오늘 비용은 약 10,393,385달러다. 만기 지급액은 같지만 주식 보유자는 중간 배당도 받는다. 약 198,013달러의 차이는 이 배당 흐름의 현재가치 <span class="math-inline">\(10{,}000S_0(1-e^{-qT})\)</span>다.</p>
 
         <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/05.html#s15">5장 15번</a><a href="lecture/07.html#s19">7장 19번</a><a href="lecture/08.html#s07">8장 7번</a><a href="lecture/08.html#s08">8장 8번</a><a href="lecture/11.html#s08">11장 8번</a></nav>
       </div></details>
@@ -921,7 +922,7 @@ p&amp;=940e^{-0.05}\Phi(-d_2)-1000e^{-0.02}\Phi(-d_1)
 </div>
       <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p>배당을 같은 바스켓에 재투자할 수 있으므로 보유 수량의 성장배수는 <span class="math-inline">\(e^{0.03(2/12)}e^{0.018(4/12)}=e^{0.011}\)</span>이다. 만기에 한 단위만 확보하려면 오늘 <span class="math-inline">\(e^{-0.011}\)</span>단위를 사면 된다. 그 매입비를 연 4.8%에 조달하면 만기 상환액이 이론가격이 된다.</p>
 <div class="equation">\[F^*_{0,T}=1{,}500e^{0.024-0.011}\approx1{,}519.63.\]</div>
-<p>시장가격이 더 낮으면 같은 가격의 선도를 매수하고 바스켓을 공매도한다. 배당 의무를 추가 공매도로 충당하면 오늘 공매도한 <span class="math-inline">\(e^{-0.011}\)</span>단위가 만기 반환 의무 1단위가 된다. 선도로 받은 바스켓이 그 의무를 상쇄한다. 예를 들어 가격이 1,515라면 운용액 1,519.63과 인도비 1,515의 차이인 약 4.63포인트가 남는다.</p>
+<p>시장가격이 더 낮으면 그 가격의 선도를 매수하고, 바스켓 <span class="math-inline">\(e^{-0.011}\)</span>단위를 공매도해 받은 돈을 무위험금리로 운용한다. 배당 지급 의무를 추가 공매도로 충당하면 만기에 돌려줄 수량은 1단위가 된다. 선도에서 그 1단위를 받아 공매도를 닫는다. 예를 들어 시장가격이 1,515라면 만기 운용액 1,519.63과 선도 인도대금 1,515의 차이인 약 4.63포인트가 남는다.</p>
 <p>이론값 1,519.63은 오늘 현물 1,500보다 높으므로 <strong>현물 기준 콘탱고</strong>다. 정상 백워데이션을 판단할 기준은 계약 당시 실제 확률에서 예상한 <span class="math-inline">\(E^P[S_T]\)</span>다. 1,550을 당시의 기대치로 따로 가정하면 선물가격이 그보다 낮아 정상 백워데이션도 성립한다. 실현값만 주어졌다면 당시 기대치와의 비교는 결정되지 않는다.</p>
 
         <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/05.html#s15">5장 15번</a><a href="lecture/05.html#s17">5장 17번</a><a href="lecture/05.html#s20">5장 20번</a></nav>
@@ -950,13 +951,13 @@ p&amp;=940e^{-0.05}\Phi(-d_2)-1000e^{-0.02}\Phi(-d_1)
         <h3>마감 잔고로 거래량도 알 수 있는가</h3></div>
         <button class="prep-review" type="button" data-review aria-pressed="false" hidden>다시 풀기</button>
       </header>
-      <div class="explanation prep-prompt"><p>A, B, C만 참여하는 선물시장에서 시작 포지션은 각각 <span class="math-inline">\(+8,-8,0\)</span>, 마감 포지션은 <span class="math-inline">\(+3,-10,+7\)</span>계약이다. 순매수는 양수다. 마감 미결제약정은 10계약이고 당일 실제 거래량은 반드시 7계약이다.</p>
+      <div class="explanation prep-prompt"><p>A, B, C만 참여하는 선물시장에서 시작 포지션은 각각 <span class="math-inline">\(+8,-8,0\)</span>, 마감 포지션은 <span class="math-inline">\(+3,-10,+7\)</span>계약이다. 매수 포지션은 양수, 매도 포지션은 음수로 표시한다. 마감 미결제약정은 10계약이고 당일 실제 거래량은 반드시 7계약이다.</p>
 </div><div class="prep-quiz" data-prep-quiz data-answer="X" hidden>
       <button type="button" data-pick="O" aria-pressed="false" aria-label="옳다">O</button>
       <button type="button" data-pick="X" aria-pressed="false" aria-label="틀리다">X</button>
       <span class="prep-feedback" role="status"></span>
     </div>
-      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>X.</strong> 이 표에서 미결제약정은 마감 시 남은 매수·매도 계약 쌍이다. 매수 잔고 <span class="math-inline">\(3+7\)</span>과 매도 잔고 10이 대응하므로 10계약이다. C의 순매수 7을 만들려면 적어도 7계약이 체결되어야 한다. A와 B가 장중 1계약을 거래하고 반대매매하면 두 사람의 마감 잔고는 그대로이고 거래량은 2계약 더 늘어난다. 잔고는 남아 있는 노출을, 체결량은 거래가 얼마나 이뤄졌는지를 보여 준다.</p>
+      <details class="prep-solution"><summary>정답과 해설 보기</summary><div class="explanation"><p><strong>X.</strong> 미결제약정은 마감 시 남은 매수·매도 계약 쌍이다. 매수 잔고 <span class="math-inline">\(3+7\)</span>과 매도 잔고 10이 대응하므로 10계약이다. C가 A에게서 5계약, B에게서 2계약을 사면 주어진 잔고를 거래량 7계약으로 만들 수 있다. 그런데 A와 B가 장중에 서로 1계약을 사고 되팔았다면 마감 잔고는 같고 거래량은 9계약이다. 순포지션은 장중에 상쇄한 거래를 보여 주지 않는다.</p>
 
         <nav class="prep-related" aria-label="관련 강의"><span>관련 강의</span><a href="lecture/04.html#s11">4장 11번</a><a href="lecture/04.html#s12">4장 12번</a></nav>
       </div></details>
@@ -1044,4 +1045,4 @@ p&amp;=940e^{-0.05}\Phi(-d_2)-1000e^{-0.02}\Phi(-d_1)
     </article></div>
       <p class="prep-empty" data-prep-empty hidden>이 조건에 맞는 문제가 없습니다. 다른 묶음이나 유형을 골라 보세요.</p>
     </section>
-  </main><footer class="site-footer">주식, 채권, 파생금융상품 3: 실증</footer><dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">강의 내용과 기말 대비 문제를 검색합니다. Esc로 닫기</p></div></dialog><script src="assets/search-index.js?v=f9af5cf58276"></script><script src="assets/site.js?v=580c5769e8e1"></script><script src="assets/final-prep.js?v=bb6445aa1016"></script></body></html>
+  </main><footer class="site-footer">주식, 채권, 파생금융상품 3: 실증</footer><dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">강의 내용과 기말 대비 문제를 검색합니다. Esc로 닫기</p></div></dialog><script src="assets/search-index.js?v=0f9514a1c023"></script><script src="assets/site.js?v=580c5769e8e1"></script><script src="assets/final-prep.js?v=bb6445aa1016"></script></body></html>
