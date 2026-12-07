@@ -93,7 +93,46 @@
 </div></div></section><section class="slide" id="s28" data-slide="28"><div class="slide-heading"><span class="slide-index">08 / 28</span><h2>strangle 그래프의 손익분기점</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/08/28.webp" data-zoom-label="08장 슬라이드 28: strangle 그래프의 손익분기점" aria-label="슬라이드 28 이미지 확대"><img src="../assets/slides/08/28.webp" alt="08장 슬라이드 28: strangle 그래프의 손익분기점" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 28</figcaption></figure><div class="explanation"><p>그래프 왼쪽의 이익은 주가 0에서 65에 이르면 더 커질 수 없다. 오른쪽에는 이와 같은 상한이 없다. 두 옵션을 모두 매도하면 처음 35를 받고, 두 계약의 지급 의무를 지므로 손익선 전체의 부호가 뒤집힌다. <a href="../final.html#question-p02">매도 strangle의 손익 계산</a>.</p>
 </div></div></section><section class="slide" id="s29" data-slide="29"><div class="slide-heading"><span class="slide-index">08 / 29</span><h2>다른 조합도 지급액으로 해석하기</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/08/29.webp" data-zoom-label="08장 슬라이드 29: 다른 조합도 지급액으로 해석하기" aria-label="슬라이드 29 이미지 확대"><img src="../assets/slides/08/29.webp" alt="08장 슬라이드 29: 다른 조합도 지급액으로 해석하기" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 29</figcaption></figure><div class="explanation"><p><a href="07.html#s17">합성 선도</a>는 같은 행사가와 만기의 유럽형 콜 매수에 풋 매도를 더한다. 두 지급액을 합하면 만기에 <span class="math-inline">\(S_T-K\)</span>가 되고, 오늘 드는 순비용은 <span class="math-inline">\(c-p\)</span>다. 처음 대금이 0인 새 선도와 비교한다면 그 비용까지 맞아야 한다.</p>
 <p><strong>Collar</strong>는 보유 주식에 낮은 행사가 <span class="math-inline">\(K_p\)</span>의 풋 매수와 높은 행사가 <span class="math-inline">\(K_c\)</span>의 콜 매도를 더한다. 주가가 <span class="math-inline">\(K_p\)</span> 아래면 풋으로 <span class="math-inline">\(K_p\)</span>에 팔 수 있고, <span class="math-inline">\(K_c\)</span> 위면 매도한 콜로 <span class="math-inline">\(K_c\)</span>에 넘긴다. 사이에서는 주가 그대로다. 풋 보험료의 일부를 콜 매도대금으로 마련하는 대신 상승 이익에 한도가 생긴다.</p>
-<p><strong>strap</strong>은 콜 2개와 풋 1개를 사서 상승 쪽 기울기를 키운다. <strong>strip</strong>은 풋을 2개 사서 하락 쪽 기울기를 키운다. condor나 seagull도 행사가마다 새로 행사되는 옵션의 부호를 더하면 기울기를 찾을 수 있다.</p>
-</div></div></section><section class="slide" id="s30" data-slide="30"><div class="slide-heading"><span class="slide-index">08 / 30</span><h2>전략 검산의 순서</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/08/30.webp" data-zoom-label="08장 슬라이드 30: 전략 검산의 순서" aria-label="슬라이드 30 이미지 확대"><img src="../assets/slides/08/30.webp" alt="08장 슬라이드 30: 전략 검산의 순서" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 30</figcaption></figure><div class="explanation"><p>행사가 사이마다 어떤 옵션이 행사되는지 먼저 표시한다. 이자를 반영한다면 오늘의 순투자액을 만기 금액으로 바꿔 구간별 지급액에서 뺀다. 손익분기점을 풀고 나면 그 해가 계산에 사용한 구간 안에 있는지 확인한다. 미국형을 포함할 경우에는 일부 계약이 조기행사되어 수량이 달라질 수 있다. <a href="../final.html#question-p39">세 전략의 손익선 비교</a>. <a href="https://www.cboe.com/optionsinstitute/courses/spread-strategies/">Cboe의 옵션 전략 개관</a>.</p>
+<p><strong>strap</strong>은 콜 2개와 풋 1개를 사서 상승 쪽 기울기를 키운다. <strong>strip</strong>은 풋을 2개 사서 하락 쪽 기울기를 키운다. <strong>seagull</strong>은 여기서 bull call spread에 풋 매도를 보탠 조합이다. 풋 프리미엄으로 초기 비용을 줄이는 대신, 풋 행사가 아래에서 하락 손실을 맡는다.</p>
+<details>
+<summary>Condor는 왜 가운데에 이익 구간이 넓게 생길까?</summary>
+
+<p>현재 주가가 100이고 같은 만기의 콜 네 개를 거래한다고 하자. 행사가 90 콜을 사고 95 콜을 팔아 낮은 행사가의 bull spread를 만든다. 행사가 105 콜을 팔고 110 콜을 사서 높은 행사가의 bear spread를 더한다. 이 두 스프레드의 만기 지급액을 합치면 다음과 같다.</p>
+<table>
+<thead>
+<tr>
+<th>만기 주가 <span class="math-inline">\(S_T\)</span></th>
+<th align="right">전체 만기 지급액</th>
+<th>기울기가 바뀌는 이유</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>90 이하</td>
+<td align="right">0</td>
+<td>네 콜이 모두 행사되지 않는다.</td>
+</tr>
+<tr>
+<td>90–95</td>
+<td align="right"><span class="math-inline">\(S_T-90\)</span></td>
+<td>90 콜 매수에서 지급액이 늘어난다.</td>
+</tr>
+<tr>
+<td>95–105</td>
+<td align="right">5</td>
+<td>95 콜 매도의 손실이 90 콜의 추가 이익을 상쇄한다.</td>
+</tr>
+<tr>
+<td>105–110</td>
+<td align="right"><span class="math-inline">\(110-S_T\)</span></td>
+<td>105 콜 매도의 손실이 추가된다.</td>
+</tr>
+<tr>
+<td>110 이상</td>
+<td align="right">0</td>
+<td>110 콜 매수가 105 콜의 추가 손실을 상쇄한다.</td>
+</tr>
+</tbody></table>
+<p>이자를 생략하고 처음 순프리미엄으로 1을 냈다면, 손익은 각 지급액에서 1을 뺀 값이다. 95에서 105 사이에서 최대 이익 4를 얻고, 손익분기점은 91과 109다. 가운데 구간의 폭은 95와 105 사이 거리다. 가운데 행사가를 하나로 합치면 평평한 구간이 <a href="#s17">butterfly</a>처럼 한 점으로 좁아진다.</p>
+</details></div></div></section><section class="slide" id="s30" data-slide="30"><div class="slide-heading"><span class="slide-index">08 / 30</span><h2>전략 검산의 순서</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/08/30.webp" data-zoom-label="08장 슬라이드 30: 전략 검산의 순서" aria-label="슬라이드 30 이미지 확대"><img src="../assets/slides/08/30.webp" alt="08장 슬라이드 30: 전략 검산의 순서" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 30</figcaption></figure><div class="explanation"><p>행사가 사이마다 어떤 옵션이 행사되는지 먼저 표시한다. 이자를 반영한다면 오늘의 순투자액을 만기 금액으로 바꿔 구간별 지급액에서 뺀다. 손익분기점을 풀고 나면 그 해가 계산에 사용한 구간 안에 있는지 확인한다. 미국형을 포함할 경우에는 일부 계약이 조기행사되어 수량이 달라질 수 있다. <a href="../final.html#question-p39">세 전략의 손익선 비교</a>. <a href="https://www.cboe.com/optionsinstitute/courses/spread-strategies/">Cboe의 옵션 전략 개관</a>.</p>
 </div></div></section><section class="slide" id="s31" data-slide="31"><div class="slide-heading"><span class="slide-index">08 / 31</span><h2>전략의 가격은 어떻게 정해지는가</h2></div><div class="slide-grid"><figure class="slide-figure"><button type="button" class="slide-image-button" data-zoom-src="../assets/slides/08/31.webp" data-zoom-label="08장 슬라이드 31: 전략의 가격은 어떻게 정해지는가" aria-label="슬라이드 31 이미지 확대"><img src="../assets/slides/08/31.webp" alt="08장 슬라이드 31: 전략의 가격은 어떻게 정해지는가" loading="lazy" decoding="async"><span class="zoom-hint">확대해서 보기 ↗</span></button><figcaption>슬라이드 31</figcaption></figure><div class="explanation"><p>손익선에 넣은 오늘의 프리미엄은 어떻게 정해질까? <a href="09.html#s07">이항모형의 복제식</a>은 만기 주가가 오르거나 내리는 두 상태부터 시작한다. 각 상태에서 옵션과 같은 금액을 지급하도록 주식과 채권의 수량을 정하면, 그 거래의 비용이 옵션가격이 된다.</p>
-</div></div></section><nav class="chapter-pager" aria-label="이전·다음 장"><a href="07.html"><small>이전 장</small><strong>← 옵션의 권리와 무차익 가격관계</strong></a><a href="09.html"><small>다음 장</small><strong>이항모형으로 옵션가격을 유도하기 →</strong></a></nav><footer class="site-footer">주식, 채권, 파생금융상품 3: 실증</footer></main></div><dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">강의 내용과 기말 대비 문제를 검색합니다. Esc로 닫기</p></div></dialog><script src="../assets/search-index.js?v=0f9514a1c023"></script><script src="../assets/site.js?v=580c5769e8e1"></script></body></html>
+</div></div></section><nav class="chapter-pager" aria-label="이전·다음 장"><a href="07.html"><small>이전 장</small><strong>← 옵션의 권리와 무차익 가격관계</strong></a><a href="09.html"><small>다음 장</small><strong>이항모형으로 옵션가격을 유도하기 →</strong></a></nav><footer class="site-footer">주식, 채권, 파생금융상품 3: 실증</footer></main></div><dialog id="slide-dialog" class="slide-dialog"><button type="button" class="dialog-close" data-dialog-close aria-label="이미지 닫기">×</button><img alt="확대한 슬라이드"><p></p></dialog><dialog id="search-dialog" class="search-dialog"><div class="search-panel"><div class="search-input-row"><span>⌕</span><input type="search" id="search-input" placeholder="개념, 사례, 수식 검색" aria-label="전체 내용 검색"><button type="button" data-search-close aria-label="검색 닫기">×</button></div><div id="search-results" class="search-results"></div><p class="search-hint">강의 내용과 기말 대비 문제를 검색합니다. Esc로 닫기</p></div></dialog><script src="../assets/search-index.js?v=484602d6acff"></script><script src="../assets/site.js?v=580c5769e8e1"></script></body></html>
